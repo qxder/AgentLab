@@ -63,6 +63,10 @@ def _parser() -> argparse.ArgumentParser:
     report = commands.add_parser("report", help="Read or export a benchmark report")
     report.add_argument("--report-id", required=True)
     _export(report)
+    server = commands.add_parser("serve", help="Start the local API on 127.0.0.1")
+    server.add_argument("--port", type=int, default=8000)
+    server.add_argument("--allow-model-providers", action="store_true",
+                        help="Enable server-configured model endpoints for API requests")
     return parser
 
 
@@ -128,6 +132,17 @@ def main() -> int:
     parser = _parser()
     args = parser.parse_args()
     try:
+        if args.command == "serve":
+            try:
+                import uvicorn
+                from agentlab.api import create_app
+            except ImportError:
+                parser.error("Install the API extra with uv sync --extra api")
+            if not 1 <= args.port <= 65535:
+                parser.error("Port must be between 1 and 65535")
+            app = create_app(args.db, allow_model_providers=args.allow_model_providers)
+            uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False, proxy_headers=False)
+            return 0
         store = Store(args.db)
         if args.command in {"trace", "report"}:
             if args.command == "trace":
