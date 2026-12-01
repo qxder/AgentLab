@@ -1,5 +1,9 @@
 # 从一次运行读懂 AgentLab
 
+网页中的 [`platform.ts`](../web/src/experiment/platform.ts)把运行请求分发给 [TypeScript Mock](../web/src/experiment/mock.ts) 或本地 FastAPI。两边都返回一条包含任务、配置、状态和事件的 Run。[`Trace.tsx`](../web/src/components/Trace.tsx)用事件数组和当前播放位置渲染时间线。回放只移动这个位置，点击重新运行才会重新调度模型和工具。
+
+网页 [`data.ts`](../web/src/experiment/data.ts)直接导入 Python 包里的套件和素材。评测分别在各语言实现中计算，跨语言测试逐案比较结果与事件。所以改动工具或规则时，能在浏览器和 Python 结果发生偏差的地方定位。
+
 先执行一条同时需要查数据和计算的任务。
 
 ```powershell

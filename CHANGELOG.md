@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Added a responsive React workbench with English and Simplified Chinese UI, theme preferences, and editable examples.
+- Added live run traces, playback controls, three-strategy comparison, benchmark progress, and JSON/CSV exports.
+- Added an independent browser Mock runtime built from the shared fixtures and suite, with Python/TypeScript parity tests for all 102 combinations.
+- Added same-origin full mode, provider discovery, per-run tool selection, background benchmark jobs, and history controls.
+- Added browser interaction tests, a manual GitHub Pages workflow, and actual demo screenshots and a recording guide.
+
 ## 0.1.0
 
 - Implemented a bounded Python agent loop with Direct Answer, Tool Calling, and Plan-and-Execute strategies.

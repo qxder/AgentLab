@@ -13,3 +13,5 @@
 | Python 标准库 | asyncio 执行、AST 解析、JSON 和 sqlite3 | PSF License；SQLite 引擎为公有领域 |
 
 直接依赖声明见 [pyproject.toml](../pyproject.toml)。解析后的完整依赖版本见 [uv.lock](../uv.lock)。项目采用原有 [MIT License](../LICENSE)。
+
+Web 使用 React 和 Vite（MIT）、TypeScript（Apache-2.0）及 Lucide 图标（ISC）。测试由 Vitest（MIT）和 Playwright（Apache-2.0）执行。精确版本和依赖完整性记录在 [web/package-lock.json](../web/package-lock.json)。
