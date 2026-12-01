@@ -1,0 +1,44 @@
+name: Web CI
+
+on:
+  push:
+    paths: ["web/**", "src/**", "benchmarks/web_parity.py", ".github/workflows/web-ci.yml", "uv.lock"]
+  pull_request:
+    paths: ["web/**", "src/**", "benchmarks/web_parity.py", ".github/workflows/web-ci.yml", "uv.lock"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.5"
+      - run: uv sync --locked --python 3.12
+      - run: npm ci
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run test:parity
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web
+      - run: npm run test:e2e
+        env:
+          AGENTLAB_E2E_LOCAL: "1"
+        working-directory: web
+      - run: npm run build -- --base=/
+        working-directory: web
