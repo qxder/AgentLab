@@ -18,12 +18,15 @@ api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
 [dependency-groups]
 dev = ["pytest>=8,<10", "fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
 
+[project.scripts]
+agentlab = "agentlab.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-agentlab = ["data/*.json", "data/documents/*.txt"]
+agentlab = ["data/*.json", "data/documents/*.txt", "data/suites/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
