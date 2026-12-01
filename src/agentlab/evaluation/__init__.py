@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, datetime
 from statistics import mean
 from typing import Literal
@@ -121,7 +122,10 @@ def metrics(cases: list[dict]) -> dict:
     }
 
 
-async def benchmark(runtime: Runtime, store: Store, config: RunConfig, name: Literal["basic"]) -> dict:
+async def benchmark(
+    runtime: Runtime, store: Store, config: RunConfig, name: Literal["basic"], *,
+    progress: Callable[[int, int], None] | None = None,
+) -> dict:
     suite, digest = load_suite(name)
     report = {
         "id": str(uuid4()), "created_at": datetime.now(UTC).isoformat(),
@@ -133,12 +137,16 @@ async def benchmark(runtime: Runtime, store: Store, config: RunConfig, name: Lit
     }
     rows = []
     model_versions = set()
+    if progress:
+        progress(0, len(suite.cases))
     for case in suite.cases:
         effective = RunConfig.model_validate({**config.model_dump(), **case.limits})
         run = await execute_run(runtime, store, case.task, effective)
         if run.status == "cancelled":
             raise asyncio.CancelledError
         rows.append(score(case, run))
+        if progress:
+            progress(len(rows), len(suite.cases))
         model_versions.update(
             (event["model"], event.get("fingerprint")) for event in run.events if event.get("model")
         )

@@ -68,6 +68,7 @@ class _Execution:
         self.config = config
         self.run = run
         self.strategy = Strategy(config.strategy)
+        self.registry = runtime.registry.restrict(config.enabled_tools)
         self.history: list[dict] = []
         self.calls: Counter[str] = Counter()
         self.usage: Counter[str] = Counter()
@@ -108,7 +109,7 @@ class _Execution:
     async def model_action(self, remaining: int | None):
         strategy = self.strategy
         request = ModelRequest(
-            self.task, strategy.phase, self.runtime.registry.schemas() if strategy.uses_tools else [],
+            self.task, strategy.phase, self.registry.schemas() if strategy.uses_tools else [],
             self.history.copy(), strategy.plan.copy(), strategy.step, remaining,
         )
         started = perf_counter()
@@ -164,7 +165,7 @@ class _Execution:
             if self.calls[signature] > 2:
                 raise LabError("repeated_tool_call", "The same tool arguments were attempted more than twice")
             self.run.tool_calls += 1
-            result = await self.runtime.registry.execute(action)
+            result = await self.registry.execute(action)
             event["result"] = result
             self.history.append({"type": "observation", "step": self.strategy.step,
                                  "call": action.model_dump(), "result": result})

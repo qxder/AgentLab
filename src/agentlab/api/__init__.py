@@ -3,9 +3,10 @@
 import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import asdict
+from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -43,6 +44,8 @@ def create_app(db_path: Path = DEFAULT_DB, *, allow_model_providers: bool = Fals
     registry = default_registry()
     jobs: dict[str, tuple[Run, asyncio.Task]] = {}
     benchmark_slots = asyncio.Semaphore(1)
+    benchmark_jobs: dict[str, dict] = {}
+    benchmark_task: asyncio.Task | None = None
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -51,12 +54,14 @@ def create_app(db_path: Path = DEFAULT_DB, *, allow_model_providers: bool = Fals
         finally:
             await asyncio.sleep(0)
             tasks = [task for _, task in jobs.values()]
+            if benchmark_task is not None:
+                tasks.append(benchmark_task)
             for task in tasks:
                 if not task.cancelling():
                     task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
 
-    app = FastAPI(title="AgentLab", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AgentLab", version=version("agentlab"), lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.middleware("http")
@@ -104,6 +109,18 @@ def create_app(db_path: Path = DEFAULT_DB, *, allow_model_providers: bool = Fals
     async def health():
         return {"status": "ok", "version": app.version}
 
+    @app.get("/capabilities")
+    async def capabilities():
+        providers = ["mock"]
+        if allow_model_providers:
+            for name in ("openai-compatible", "local"):
+                try:
+                    make_provider(name)
+                except LabError:
+                    continue
+                providers.append(name)
+        return {"providers": providers}
+
     @app.post("/runs", status_code=202)
     async def create_run(body: RunRequest):
         if len(jobs) >= 4:
@@ -141,10 +158,63 @@ def create_app(db_path: Path = DEFAULT_DB, *, allow_model_providers: bool = Fals
     @app.post("/benchmarks", status_code=201)
     async def evaluate(body: BenchmarkRequest):
         runtime = make_runtime(body.provider)
-        if benchmark_slots.locked():
+        if benchmark_slots.locked() or benchmark_task is not None:
             raise HTTPException(429, "A benchmark is already running")
         async with benchmark_slots:
             return await benchmark(runtime, store, body.config, body.suite)
+
+    async def run_benchmark_job(job: dict, runtime: Runtime, body: BenchmarkRequest):
+        nonlocal benchmark_task
+
+        def progress(completed: int, total: int):
+            job.update(completed=completed, total=total)
+
+        try:
+            result = await benchmark(runtime, store, body.config, body.suite, progress=progress)
+            job.update(status="succeeded", report_id=result["id"])
+        except asyncio.CancelledError:
+            job.update(status="cancelled")
+        except Exception:
+            job.update(status="failed", error="Benchmark did not complete")
+        finally:
+            benchmark_task = None
+
+    @app.post("/benchmark-jobs", status_code=202)
+    async def start_benchmark(body: BenchmarkRequest):
+        nonlocal benchmark_task
+        if benchmark_slots.locked() or benchmark_task is not None:
+            raise HTTPException(429, "A benchmark is already running")
+        runtime = make_runtime(body.provider)
+        if len(benchmark_jobs) >= 16:
+            del benchmark_jobs[next(iter(benchmark_jobs))]
+        identifier = str(uuid4())
+        job = {"id": identifier, "status": "running", "completed": 0, "total": None,
+               "report_id": None}
+        benchmark_jobs[identifier] = job
+        benchmark_task = asyncio.create_task(run_benchmark_job(job, runtime, body))
+        return job.copy()
+
+    @app.get("/benchmark-jobs/{identifier}")
+    async def benchmark_progress(identifier: UUID):
+        if result := benchmark_jobs.get(str(identifier)):
+            return result
+        raise HTTPException(404, "Benchmark job not found")
+
+    @app.delete("/benchmark-jobs/{identifier}", status_code=202)
+    async def cancel_benchmark(identifier: UUID):
+        job = await benchmark_progress(identifier)
+        await asyncio.sleep(0)
+        if job["status"] == "running" and benchmark_task is not None and not benchmark_task.cancelling():
+            benchmark_task.cancel()
+        return job
+
+    @app.delete("/history")
+    async def clear_history():
+        if jobs or benchmark_slots.locked() or benchmark_task is not None:
+            raise HTTPException(409, "Wait for active experiments to finish before clearing history")
+        result = store.clear_history()
+        benchmark_jobs.clear()
+        return result
 
     @app.get("/benchmarks")
     async def reports(limit: Limit = 20, offset: Offset = 0):
