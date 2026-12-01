@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlab"
+version = "0.1.0"
+description = "Reproducible AI agent experiments and execution tracing"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["httpx>=0.28,<1", "pydantic>=2.11,<3", "python-dotenv>=1.1,<2"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+
+[project.scripts]
+agentlab = "agentlab.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+agentlab = ["data/*.json", "data/documents/*.txt", "data/suites/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

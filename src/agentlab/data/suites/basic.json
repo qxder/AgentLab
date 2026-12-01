@@ -1,0 +1,228 @@
+{
+  "id": "basic",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "basic-01",
+      "category": "math",
+      "task": "Calculate 24 * 17",
+      "answer": "408"
+    },
+    {
+      "id": "basic-02",
+      "category": "math",
+      "task": "Calculate 218 + 67",
+      "answer": "285"
+    },
+    {
+      "id": "basic-03",
+      "category": "math",
+      "task": "Calculate 102 - 79",
+      "answer": "23"
+    },
+    {
+      "id": "basic-04",
+      "category": "math",
+      "task": "Calculate 36 * 12",
+      "answer": "432"
+    },
+    {
+      "id": "basic-05",
+      "category": "math",
+      "task": "Calculate 81 + 29",
+      "answer": "110"
+    },
+    {
+      "id": "basic-06",
+      "category": "multistep-math",
+      "task": "Calculate (48 + 24) / 9",
+      "answer": "8.0"
+    },
+    {
+      "id": "basic-07",
+      "category": "multistep-math",
+      "task": "Calculate (93 - 18) // (2 + 3)",
+      "answer": "15"
+    },
+    {
+      "id": "basic-08",
+      "category": "multistep-math",
+      "task": "Calculate (17 % 5) * (23 - 14)",
+      "answer": "18"
+    },
+    {
+      "id": "basic-09",
+      "category": "multistep-math",
+      "task": "Calculate -(13 - 20) + 4 * 3",
+      "answer": "19"
+    },
+    {
+      "id": "basic-10",
+      "category": "text-search",
+      "task": "Search for 'brass' in 'Copper tray\nBrass pin\nSteel key'",
+      "answer": "Brass pin"
+    },
+    {
+      "id": "basic-11",
+      "category": "text-search",
+      "task": "Search for 'north' in 'North pier\nSouth ramp\nNORTH beacon'",
+      "answer": "North pier\nNORTH beacon"
+    },
+    {
+      "id": "basic-12",
+      "category": "text-search",
+      "task": "Search for 'jade' in 'Quartz\nBasalt'",
+      "answer": "No matches."
+    },
+    {
+      "id": "basic-13",
+      "category": "text-search",
+      "task": "Search for '2.5' in '25 meters\n2.5 meters\n2x5 meters'",
+      "answer": "2.5 meters"
+    },
+    {
+      "id": "basic-14",
+      "category": "document-qa",
+      "task": "Find 'opens' in document observatory.txt",
+      "answer": "The Meridian Observatory opens at 19:30 on Fridays."
+    },
+    {
+      "id": "basic-15",
+      "category": "document-qa",
+      "task": "Find 'telescope' in document observatory.txt",
+      "answer": "The rooftop telescope is named Juniper."
+    },
+    {
+      "id": "basic-16",
+      "category": "document-qa",
+      "task": "Find 'humidity' in document seed-bank.txt",
+      "answer": "The humidity target is 28 percent."
+    },
+    {
+      "id": "basic-17",
+      "category": "document-qa",
+      "task": "Find 'battery' in document relay.txt",
+      "answer": "The backup battery lasts eleven hours."
+    },
+    {
+      "id": "basic-18",
+      "category": "document-qa",
+      "task": "Find 'loan' in document seed-bank.txt",
+      "answer": "Loan requests close on Thursday."
+    },
+    {
+      "id": "basic-19",
+      "category": "json-query",
+      "task": "Query catalog.json at crates.linen",
+      "answer": "22"
+    },
+    {
+      "id": "basic-20",
+      "category": "json-query",
+      "task": "Query catalog.json at stations.1.name",
+      "answer": "Osprey"
+    },
+    {
+      "id": "basic-21",
+      "category": "json-query",
+      "task": "Query catalog.json at schedule.opening",
+      "answer": "08:45"
+    },
+    {
+      "id": "basic-22",
+      "category": "json-query",
+      "task": "Query catalog.json at schedule.archived",
+      "answer": "false"
+    },
+    {
+      "id": "basic-23",
+      "category": "text-statistics",
+      "task": "Count words in 'Juniper  tracks\nthe evening sky.'",
+      "answer": "5"
+    },
+    {
+      "id": "basic-24",
+      "category": "multi-tool",
+      "task": "Query catalog.json at crates.copper and multiply by 3",
+      "answer": "42",
+      "tools": [
+        "json_query",
+        "calculator"
+      ]
+    },
+    {
+      "id": "basic-25",
+      "category": "multi-tool",
+      "task": "Query catalog.json at stations.2.capacity and multiply by 2",
+      "answer": "66",
+      "tools": [
+        "json_query",
+        "calculator"
+      ]
+    },
+    {
+      "id": "basic-26",
+      "category": "multi-tool",
+      "task": "Count words in document relay.txt",
+      "answer": "17",
+      "tools": [
+        "document_lookup",
+        "text_statistics"
+      ]
+    },
+    {
+      "id": "basic-27",
+      "category": "tool-exception",
+      "task": "Calculate 8 / (3 - 3)",
+      "error": "invalid_expression"
+    },
+    {
+      "id": "basic-28",
+      "category": "tool-exception",
+      "task": "Query catalog.json at stations.42.name",
+      "error": "missing_key"
+    },
+    {
+      "id": "basic-29",
+      "category": "tool-exception",
+      "task": "Find 'badge' in document absent.txt",
+      "error": "fixture_missing"
+    },
+    {
+      "id": "basic-30",
+      "category": "invalid-parameters",
+      "task": "Find '' in document relay.txt",
+      "error": "invalid_arguments"
+    },
+    {
+      "id": "basic-31",
+      "category": "invalid-parameters",
+      "task": "Find 'license' in document ../LICENSE.txt",
+      "error": "invalid_path"
+    },
+    {
+      "id": "basic-32",
+      "category": "step-limit",
+      "task": "Calculate (4 + 7) * 3",
+      "error": "step_limit_exceeded",
+      "limits": {
+        "max_steps": 1
+      }
+    },
+    {
+      "id": "basic-33",
+      "category": "tool-budget",
+      "task": "Calculate (8 - 7) * 41",
+      "error": "tool_budget_exceeded",
+      "limits": {
+        "max_tool_calls": 0
+      }
+    },
+    {
+      "id": "basic-34",
+      "category": "repeat-guard",
+      "task": "Repeat calculation 3 + 5",
+      "error": "repeated_tool_call"
+    }
+  ]
+}

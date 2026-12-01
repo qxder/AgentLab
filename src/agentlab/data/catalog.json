@@ -1,0 +1,9 @@
+{
+  "crates": {"copper": 14, "glass": 9, "linen": 22},
+  "stations": [
+    {"name": "Willow", "capacity": 18},
+    {"name": "Osprey", "capacity": 27},
+    {"name": "Sable", "capacity": 33}
+  ],
+  "schedule": {"opening": "08:45", "archived": false}
+}

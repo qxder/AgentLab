@@ -151,6 +151,13 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+.agentlab/
+*.sqlite3
+*.sqlite3-*
+*.gguf
+*.safetensors
 .envrc
 .venv
 env/
