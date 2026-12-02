@@ -198,16 +198,17 @@ def make_figures(output, summary):
     labels = ["Legacy\nprompt", "Modern,\nno repair", "Modern,\nrepair", "Modern,\nthinking"]
     rows = [lookup["ablation", "basic", arm, "all"] for arm in arms]
     fig, axes = plt.subplots(1, 3, figsize=(11, 4), layout="constrained")
-    for ax, values, display, title in (
+    for ax, values, display, title, limit in (
         (axes[0], [row["answer"]["n"] for row in rows],
-         [f'{row["answer"]["n"]}/{row["answer"]["total"]}' for row in rows], "Exact-match answers"),
-        (axes[1], [row["token_usage"]["output_tokens"] for row in rows], None, "Output tokens, summed"),
-        (axes[2], [row["latency_ms"]["median"] / 1000 for row in rows], None, "Median seconds per run"),
+         [f'{row["answer"]["n"]}/{row["answer"]["total"]}' for row in rows], "Exact-match answers", 12),
+        (axes[1], [row["token_usage"]["output_tokens"] for row in rows], None, "Output tokens, summed", None),
+        (axes[2], [row["latency_ms"]["median"] / 1000 for row in rows],
+         [f'{row["latency_ms"]["median"] / 1000:.2f}' for row in rows], "Median seconds per run", None),
     ):
         bars = ax.bar(range(4), values, color=("#405877", "#7995ad", "#098074", "#b25f32"))
         ax.bar_label(bars, labels=display, padding=4, fontsize=8)
         ax.set(xticks=range(4), xticklabels=labels, title=title)
-        ax.set_ylim(0, max(values + [1]) * 1.24)
+        ax.set_ylim(0, limit or max(values + [1]) * 1.24)
         ax.grid(axis="y", alpha=.18)
     fig.suptitle("Natural ablations · 12 runs per arm", fontsize=15, fontweight="bold")
     fig.savefig(output / "ablation.png", dpi=180)
