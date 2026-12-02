@@ -22,3 +22,16 @@ test('same-origin local mode uses FastAPI runs and benchmark job reports', async
   await expect(page.getByRole('button', { name: /basic v1\.0\.0/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /stations\.2\.capacity and multiply by 2/ }).first()).toBeVisible()
 })
+
+test('research starts from static data even when a saved local connection is unavailable', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('agentlab.v2.mode', '"local"'))
+  const api: string[] = []
+  await page.route('**/api/**', async (route) => {
+    api.push(route.request().url())
+    await route.fulfill({ status: 503, body: 'offline' })
+  })
+  await page.goto('./#research')
+  await expect(page.getByRole('region', { name: 'Exact match' })).toContainText('101/156')
+  await expect(page.getByRole('button', { name: 'Switch execution mode' })).toHaveCount(0)
+  expect(api).toEqual([])
+})

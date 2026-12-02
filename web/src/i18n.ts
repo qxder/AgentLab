@@ -2,6 +2,9 @@ export type Lang = 'en' | 'zh'
 const strings = {
   workspace: ['Workspace', '工作区'], playground: ['Playground', '实验台'], compare: ['Strategy Comparison', '策略对照'],
   benchmark: ['Benchmark', '基准评测'], history: ['History', '实验历史'], help: ['Documentation', '项目文档'],
+  research: ['Research', '研究成果'],
+  researchSub: ['Paired Qwen3 4B and 8B experiments across strategies, datasets, and Runtime revisions.', '按策略、数据集和 Runtime 版本探索 Qwen3 4B 与 8B 的真实配对实验。'],
+  archivedResearch: ['Archived real-model results', '已归档真实模型结果'],
   playgroundTitle: ['Agent Playground', 'Agent 实验台'],
   playgroundSub: ['Run an agent, inspect each action, and see how it reaches an answer.', '运行 Agent，检查每个动作并了解答案是如何产生的。'],
   compareSub: ['Run all three strategies against one task with the same limits.', '在相同限制下，用三种策略执行同一个任务。'],
@@ -39,7 +42,9 @@ const strings = {
   taskInput: ['Task input', '任务输入'], modelAction: ['Model action', '模型动作'], planCreated: ['Plan generated', '已生成计划'],
   stepDone: ['Plan step completed', '计划步骤完成'], modelFinal: ['Final response', '最终响应'],
   modelFail: ['Model reported a failure', '模型报告失败'], modelProblem: ['Model call interrupted', '模型调用中断'],
+  invalidActionShape: ['Action validation failed', '动作结构校验失败'],
   toolResult: ['Tool result', '工具结果'], showJson: ['JSON details', 'JSON 详情'],
+  retryStep: ['Correction for model step', '纠正的模型步骤'],
   play: ['Play trace', '播放追踪'], pause: ['Pause trace', '暂停追踪'], stepForward: ['Next event', '下一事件'],
   replay: ['Restart replay', '从头重放'], export: ['Export JSON', '导出 JSON'], exportCsv: ['Export CSV', '导出 CSV'],
   ready: ['Ready', '就绪'], running: ['Running', '运行中'], succeeded: ['Succeeded', '已完成'],
@@ -78,6 +83,7 @@ export function detectLanguage(): Lang {
   return (navigator.languages[0] ?? navigator.language).toLowerCase().startsWith('zh') ? 'zh' : 'en'
 }
 const errors: Record<string, [string, string]> = {
+  invalid_model_output: ['The model did not return a valid action object.', '模型未返回符合结构要求的动作对象。'],
   invalid_task: ['Enter a non-empty task using valid characters.', '请输入包含有效字符的非空任务。'],
   invalid_settings: ['Check the execution limits.', '请检查执行限制。'],
   local_unreachable: ['The local API is unreachable. Start AgentLab on port 8000.', '本地 API 无法连接。请在 8000 端口启动 AgentLab。'],

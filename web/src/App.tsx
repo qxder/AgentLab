@@ -1,4 +1,4 @@
-import { BookOpen, CircleHelp, Clock3, FlaskConical, GitCompareArrows, Languages, Moon, PanelTop, Play,
+import { BookOpen, ChartNoAxesCombined, CircleHelp, Clock3, FlaskConical, GitCompareArrows, Languages, Moon, PanelTop, Play,
   Radio, Sun, Workflow, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Benchmark } from './components/Benchmark'
@@ -6,6 +6,7 @@ import { Alert, Simulation, StatusBadge } from './components/common'
 import { Comparison } from './components/Comparison'
 import { History } from './components/History'
 import { initialDraft, Playground } from './components/Playground'
+import { Research } from './research/Research'
 import {
   availableProviders, clearHistory, evaluate, execute, getReport, getRun, history, localAvailable,
   readPreference, savePreference, type Mode,
@@ -18,6 +19,7 @@ const pages = [
   { id: 'playground', icon: PanelTop },
   { id: 'compare', icon: GitCompareArrows },
   { id: 'benchmark', icon: FlaskConical },
+  { id: 'research', icon: ChartNoAxesCombined },
   { id: 'history', icon: Clock3 },
 ] as const
 type Page = typeof pages[number]['id']
@@ -55,6 +57,7 @@ export default function App() {
   const t = translator(lang)
   const busy = active !== null
   const demo = mode === 'demo'
+  const researchPage = page === 'research'
   const ready = demo || connection === 'online'
 
   useEffect(() => {
@@ -72,6 +75,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
+    if (researchPage) return
     let current = true
     availableProviders(mode).then((choices) => {
       if (!current) return
@@ -83,7 +87,7 @@ export default function App() {
       setProvider((item) => valid(item))
     }).catch(() => { if (current) setConnection('offline') })
     return () => { current = false }
-  }, [mode, revision])
+  }, [mode, revision, researchPage])
 
   const refreshHistory = useCallback(() => {
     let current = true
@@ -186,13 +190,13 @@ export default function App() {
   }
 
   const subtitle: Record<Page, Key> = {
-    playground: 'playgroundSub', compare: 'compareSub', benchmark: 'benchmarkSub', history: 'historySub',
+    playground: 'playgroundSub', compare: 'compareSub', benchmark: 'benchmarkSub', history: 'historySub', research: 'researchSub',
   }
   return <div className="shell">
     <aside className="sidebar">
       <a className="brand" href="#playground" onClick={() => navigate('playground')}>
         <span className="brand-icon"><Workflow size={23} aria-hidden="true" /></span>
-        <strong>AgentLab</strong><small>v0.2.0</small>
+        <strong>AgentLab</strong><small>v0.3.0</small>
       </a>
       <nav aria-label={t('workspace')} className="navigation">
         <span className="nav-label">{t('workspace')}</span>
@@ -203,8 +207,8 @@ export default function App() {
       </nav>
       <div className="sidebar-foot">
         <div className="environment">
-          <Radio size={17} aria-hidden="true" /><div><strong>{t(demo ? 'demo' : 'local')}</strong>
-            <small>{t(demo ? 'offline' : connection === 'online' ? 'connected' :
+          <Radio size={17} aria-hidden="true" /><div><strong>{t(page === 'research' ? 'research' : demo ? 'demo' : 'local')}</strong>
+            <small>{t(page === 'research' ? 'archivedResearch' : demo ? 'offline' : connection === 'online' ? 'connected' :
               connection === 'offline' ? 'localDisconnected' : 'configuring')}</small></div>
         </div>
         <a href={lang === 'zh' ? 'https://github.com/qxder/AgentLab/blob/main/README.zh-CN.md' :
@@ -216,7 +220,7 @@ export default function App() {
         <span className="top-context"><span>{t('workspace')}</span><span aria-hidden="true">/</span><strong>{t(page)}</strong></span>
         <div className="preferences" aria-label={t('controls')}>
           {busy && <span className="global-status"><StatusBadge status="running" t={t} /></span>}
-          {localAvailable && <button className="button quiet small" aria-label={t('toggleMode')} onClick={switchMode} disabled={busy}>
+          {localAvailable && page !== 'research' && <button className="button quiet small" aria-label={t('toggleMode')} onClick={switchMode} disabled={busy}>
             <Radio size={16} />{t(demo ? 'demo' : 'local')}
           </button>}
           <button className="icon-button lang-button" title={t('language')} aria-label={t('language')}
@@ -228,9 +232,10 @@ export default function App() {
       <div className="content">
         <div className="page-head">
           <div><h1>{t(page === 'playground' ? 'playgroundTitle' : page)}</h1><p>{t(subtitle[page])}</p></div>
-          {demo ? <Simulation t={t} /> : <span className="simulation live"><Radio size={15} />{t('local')}</span>}
+          {page === 'research' ? <span className="simulation live"><ChartNoAxesCombined size={15} />{t('archivedResearch')}</span>
+            : demo ? <Simulation t={t} /> : <span className="simulation live"><Radio size={15} />{t('local')}</span>}
         </div>
-        {!demo && connection === 'offline' && <div className="connection-alert"><Alert>{errorText('local_unreachable', lang)}</Alert>
+        {page !== 'research' && !demo && connection === 'offline' && <div className="connection-alert"><Alert>{errorText('local_unreachable', lang)}</Alert>
           <button className="button secondary small" onClick={() => { setConnection('pending'); setRevision((value) => value + 1) }}>{t('refresh')}</button></div>}
         {message && <div className="message" role={message.error ? 'alert' : 'status'}>
           <CircleHelp size={18} aria-hidden="true" /><span>{message.error ? localizedError(message.error, lang) : t(message.note ?? 'none')}</span>
@@ -243,6 +248,7 @@ export default function App() {
         {page === 'benchmark' && <Benchmark report={report} progress={progress} active={active === 'benchmark'} busy={busy}
           ready={ready} provider={provider} setProvider={setProvider} strategy={strategy} setStrategy={setStrategy}
           available={available} submit={startBenchmark} cancel={cancel} openRun={openRun} t={t} />}
+        {page === 'research' && <Research lang={lang} t={t} />}
         {page === 'history' && <History {...records} refresh={() => setRevision((value) => value + 1)}
           clear={() => { void resetHistory() }} openRun={openRun} openReport={openReport} busy={busy || !ready} t={t} lang={lang} />}
         {page !== 'playground' && active === 'run' && <button className="floating-action button secondary"
