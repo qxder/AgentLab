@@ -20,7 +20,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ORIGIN = "http://127.0.0.1:11434"
 MODEL = "qwen3:4b-q4_K_M"
+MODELS = (MODEL, "qwen3:8b-q4_K_M")
 CONTEXT = 4096
+MAX_GPU_TEMPERATURE_C = 85
 REVISIONS = {"before": "4c29579dc982e442b14e8b66870aad4aac7795fd",
              "after": "857f84953cbdf8e3a1342b20c098246095ef105c"}
 STRATEGIES = ("direct", "tool-calling", "plan-execute")
@@ -206,64 +208,103 @@ def frozen_source(root, revision):
     return destination / "src"
 
 
-def worker(root, revision):
+def worker(root, revision, model):
     return subprocess.Popen(
         [sys.executable, "-I", "-u", str(HERE / "worker.py"), str(frozen_source(root, revision)),
-         revision, str(HERE / "fixtures")],
+         revision, str(HERE / "fixtures"), model],
         cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8",
     )
 
 
-def preflight(client, *, warmup):
+def active_model(client, model, *, allow_unloaded=False):
+    models = client.get(ORIGIN + "/api/ps").raise_for_status().json()["models"]
+    if not models and allow_unloaded:
+        return None
+    if len(models) != 1 or models[0]["name"] != model:
+        raise ValueError("The selected experiment model must be the only loaded model")
+    active = models[0]
+    if active.get("context_length") != CONTEXT or not active.get("size") or active["size_vram"] != active["size"]:
+        raise ValueError("The study requires context 4096 and the entire selected model loaded on GPU")
+    return active
+
+
+def gpu_temperature():
+    sample = subprocess.check_output(
+        ["nvidia-smi", "-i", "0", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+        text=True, timeout=5,
+    )
+    return int(sample.strip())
+
+
+def check_temperature():
+    temperature = gpu_temperature()
+    if temperature >= MAX_GPU_TEMPERATURE_C:
+        raise RuntimeError(f"GPU temperature {temperature} C reached the study stop threshold")
+    return temperature
+
+
+def preflight(client, *, warmup, model=MODEL):
     version = client.get(ORIGIN + "/api/version").raise_for_status().json()["version"]
     tags = client.get(ORIGIN + "/api/tags").raise_for_status().json()["models"]
-    installed = next((item for item in tags if item["name"] == MODEL), None)
+    installed = next((item for item in tags if item["name"] == model), None)
     if installed is None:
         raise ValueError("Install the specified model before running the study")
     if warmup:
+        check_temperature()
+        active_model(client, model, allow_unloaded=True)
         client.post(ORIGIN + "/v1/chat/completions", json={
-            "model": MODEL, **GENERATION, "seed": SEEDS[0], "response_format": {"type": "json_object"},
+            "model": model, **GENERATION, "seed": SEEDS[0], "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": 'Return a JSON object with "ready":true.'}],
         }).raise_for_status()
-    loaded = client.get(ORIGIN + "/api/ps").raise_for_status().json()["models"]
-    active = next((item for item in loaded if item["name"] == MODEL), {})
-    if active.get("digest") != installed["digest"] or active.get("context_length") != CONTEXT:
-        raise ValueError("Active model digest or context length differs from the study protocol")
-    return {"ollama": version, "model": MODEL, "digest": installed["digest"],
+    active = active_model(client, model)
+    if active.get("digest") != installed["digest"]:
+        raise ValueError("Active model digest differs from the installed model")
+    return {"ollama": version, "model": model, "digest": installed["digest"],
             "quantization": installed["details"]["quantization_level"], "context_length": CONTEXT,
-            "active_size_vram": active["size_vram"]}
+            "active_size": active["size"], "active_size_vram": active["size_vram"]}
 
 
 def execute_study(args):
     cases, datasets = load_cases()
     jobs = schedule(cases, args.stage)
     output = args.output.resolve()
+    manifest_path = output / "manifest.json"
+    if manifest_path.is_file():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))["protocol"]
+        if existing["stage"] != args.stage or existing["environment"]["model"] != args.model:
+            raise ValueError("The output directory belongs to a different model or stage")
     output.mkdir(parents=True, exist_ok=True)
     directory = output / "checkpoints"
     directory.mkdir(exist_ok=True)
     workers = {}
     # SQLite provides an OS-released single-writer lock even on abrupt termination.
     import sqlite3
-    with sqlite3.connect(output / "study-lock.sqlite3", timeout=0) as lock:
+    (ROOT / ".agentlab").mkdir(exist_ok=True)
+    with sqlite3.connect(ROOT / ".agentlab/qwen3-ollama-study-lock.sqlite3", timeout=0) as lock:
         lock.execute("BEGIN EXCLUSIVE")
         try:
             with httpx.Client(timeout=45, trust_env=False) as client:
-                environment = preflight(client, warmup=True)
+                environment = preflight(client, warmup=True, model=args.model)
                 protocol = {"stage": args.stage, "environment": environment, "python": sys.version.split()[0],
                             "revisions": REVISIONS, "datasets": datasets, "seeds": list(SEEDS),
                             "order_seed": ORDER_SEED, "generation": GENERATION, "thinking_on": "medium",
                             "limits": LIMITS, "provider_timeout": PROVIDER_TIMEOUT, "jobs": jobs,
+                            "gpu_stop_temperature_c": MAX_GPU_TEMPERATURE_C,
                             "driver_sha256": digest(HERE, [Path(__file__).resolve(), HERE / "worker.py"])}
-                start_manifest(output / "manifest.json", protocol)
+                start_manifest(manifest_path, protocol)
                 pending = [job for job in jobs if not checkpoint_path(directory, job["index"]).exists()]
                 print(f"{len(jobs) - len(pending)}/{len(jobs)} already complete", flush=True)
                 selected = pending if args.limit is None else pending[:args.limit]
                 for count, job in enumerate(selected, 1):
-                    if count % 36 == 0 and preflight(client, warmup=False) != environment:
+                    temperature = check_temperature()
+                    active = active_model(client, args.model)
+                    if active["digest"] != environment["digest"]:
+                        raise RuntimeError("Active model digest changed during the study")
+                    if count % 36 == 0 and preflight(client, warmup=False, model=args.model) != environment:
                         raise RuntimeError("Model environment changed during the study")
                     revision = "before" if job["arm"] == "before" else "after"
                     if revision not in workers:
-                        workers[revision] = worker(output, revision)
+                        workers[revision] = worker(output, revision, args.model)
                     active = workers[revision]
                     request = run_request(job, cases[job["case_id"]])
                     active.stdin.write(stable_json(request) + "\n")
@@ -275,6 +316,7 @@ def execute_study(args):
                     if "worker_error" in result:
                         raise RuntimeError(f"Worker {revision} failed with {result['worker_error']}")
                     row = score(job, cases[job["case_id"]], result)
+                    row.update(gpu_temperature_c=temperature, wire_truncations=result["wire_truncations"])
                     record = sanitize({"row": row, "run": result["run"]})
                     if row["terminal_error"] in INFRASTRUCTURE_ERRORS or row["status"] == "cancelled":
                         attempts = output / "interrupted"
@@ -298,6 +340,7 @@ def execute_study(args):
 if __name__ == "__main__":
     main = argparse.ArgumentParser(description=__doc__)
     main.add_argument("--stage", choices=["smoke", "formal"], required=True)
+    main.add_argument("--model", choices=MODELS, default=MODEL)
     main.add_argument("--output", type=Path, required=True)
     main.add_argument("--limit", type=int, help="Run at most this many pending jobs, then stop")
     args = main.parse_args()

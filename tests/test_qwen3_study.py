@@ -21,6 +21,7 @@ def load_experiment_module(name):
 study = load_experiment_module("study")
 report = load_experiment_module("report")
 worker = load_experiment_module("worker")
+compare = load_experiment_module("compare")
 
 
 def outcomes(*, status="succeeded", output=None, error=None, events=None, tools=0):
@@ -156,3 +157,71 @@ def test_worker_isolates_thinking_and_injection_from_observable_trace(tmp_path):
     assert result["run"]["retries"] == 1 and result["run"]["tool_calls"] == 0
     assert "private synthetic text" not in json.dumps(result)
     assert len(captured) == 2 and all((item["seed"], item["max_tokens"]) == (42, 256) for item in captured)
+
+
+def test_cross_model_pairing_rejects_changed_controls():
+    from copy import deepcopy
+
+    cases, datasets = study.load_cases()
+    job = study.schedule(cases, "formal")[0]
+    case = cases[job["case_id"]]
+    row = study.score(job, case, outcomes())
+    environment = {"ollama": "frozen", "context_length": 4096, "quantization": "Q4_K_M", "model": "4B"}
+    provisional = dict.fromkeys(compare.PROTOCOL_KEYS)
+    provisional.update(jobs=[job], datasets=datasets, environment=environment, generation={"top_p": .95})
+    baseline = {"protocol": provisional}
+    small = {"row": row, "run": {"id": "4b", "task": case["task"], "events": [],
+                                 "config": {"model_settings": {"provider": "local", "model": "4B"}, "max_steps": 12}}}
+    comparison, large = deepcopy(baseline), deepcopy(small)
+    comparison["protocol"]["environment"]["model"] = "8B"
+    large["run"]["config"]["model_settings"]["model"] = "8B"
+    large["run"]["id"] = "8b"
+    pairs = compare.verify_pairs(baseline, comparison, [small], [large])
+    assert (pairs[0].small["model_size"], pairs[0].large["model_size"]) == ("4B", "8B")
+    large["run"]["config"]["max_steps"] = 13
+    with pytest.raises(ValueError, match="effective configuration"):
+        compare.verify_pairs(baseline, comparison, [small], [large])
+    comparison["protocol"]["generation"]["top_p"] = .99
+    with pytest.raises(ValueError, match="generation"):
+        compare.verify_pairs(baseline, comparison, [small], [large])
+
+
+@pytest.mark.parametrize("models", [
+    [{"name": "exact", "context_length": 4096, "size": 100, "size_vram": 70}],
+    [{"name": "exact", "context_length": 8192, "size": 100, "size_vram": 100}],
+    [{"name": "exact"}, {"name": "extra"}],
+])
+def test_cross_model_environment_refuses_partial_gpu_wrong_context_or_multiple_models(models):
+    with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200, json={"models": models}))) as client:
+        with pytest.raises(ValueError, match="only loaded model|entire selected model"):
+            study.active_model(client, "exact")
+
+
+def test_cross_model_driver_stops_at_gpu_temperature_threshold(monkeypatch):
+    monkeypatch.setattr(study, "gpu_temperature", lambda: study.MAX_GPU_TEMPERATURE_C - 1)
+    assert study.check_temperature() == study.MAX_GPU_TEMPERATURE_C - 1
+    monkeypatch.setattr(study, "gpu_temperature", lambda: study.MAX_GPU_TEMPERATURE_C)
+    with pytest.raises(RuntimeError, match="stop threshold"):
+        study.check_temperature()
+
+
+def test_cross_model_observes_wire_truncation_without_imputing_legacy_finish_reason():
+    run = {"events": [{"type": "model", "error": "invalid_action"},
+                      {"type": "model", "retry_of": 1, "next_phase": "execute"}]}
+    row = {"answer_correct": False, "expected_guard": None, "model_calls": 2}
+    legacy = compare.observe({"run": run, "row": row}, "4B")
+    wire = compare.observe({"run": run, "row": {**row, "wire_truncations": 1}}, "8B")
+    assert (legacy["truncations"], legacy["truncation_calls_observed"]) == (None, 0)
+    assert (wire["truncations"], wire["truncation_calls_observed"], wire["retry_accepted"]) == (1, 2, 1)
+
+
+def test_cross_model_confidence_interval_keeps_repeated_seeds_in_task_clusters():
+    pairs = [compare.Pair({"case_id": case, "answer_correct": False},
+                          {"case_id": case, "answer_correct": case == "winner"})
+             for case in ("winner", "a", "b", "c", "d") for _ in study.SEEDS]
+    effect = compare.paired_effect(pairs, "answer")
+    assert effect["effect"] == 20
+    assert effect["task_clusters"] == 5 and effect["paired_runs"] == 10
+    assert effect["only_first"] == 0 and effect["only_second"] == 2
+    assert effect["ci95"] == [0, 60]
+    assert compare.paired_effect(pairs[:8], "answer")["ci95"] is None

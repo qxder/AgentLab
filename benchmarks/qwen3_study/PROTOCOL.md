@@ -34,3 +34,18 @@ The final contrast additionally runs eight forced-rejection probes on two Basic 
 - Illegal action rate uses actual `invalid_action` events divided by model calls. Other parsing/format/truncation events are separate. Attempts, usage, latency, and status derive from real run traces, except the identified forced responses. Missing usage is excluded from token aggregation and counted explicitly.
 
 A completed checkpoint is written atomically per scheduled job. On resume, the exact protocol and environment must match. Cancelled and infrastructure-interrupted attempts are saved separately and remain eligible for rerun. Raw export keeps observable validated actions and tool responses. The worker records only whether the service emitted a thinking field; its contents never enter the export.
+
+## Qwen3 8B replication and cross-model analysis
+
+The Qwen3 8B replication keeps this exact schedule and both revisions. The archived 4B run supplies the comparison without additional 4B inference. The runner requires one live model, the recorded digest, full GPU allocation and 4096 live context. It samples GPU temperature before each scheduled run and stops at 85 °C. Separate directories protect the existing 4B records and keep unscored smoke runs out of the formal sample.
+
+Run the following commands from the repository root with the selected 8B checkpoint available to local Ollama.
+
+```powershell
+uv run --locked python benchmarks/qwen3_study/study.py --stage formal --model qwen3:8b-q4_K_M --output .agentlab/qwen3-8b/study
+uv run --no-project --with "matplotlib==3.11.2" python benchmarks/qwen3_study/compare.py --study .agentlab/qwen3-8b/study --output reports/qwen3-cross-model
+```
+
+The exporter checks exact schedule coverage and matches each row by section, dataset, arm, strategy, seed and task ID. It checks task text, scoring criteria and effective Runtime settings for each pair. Answer-bearing tasks, expected protections and missing-information tasks use separate denominators. The ablation and the injected probes also have separate summaries. Repair acceptance means the corrected action passed validation and advanced the Runtime state. An accepted repair can still lead to a task error or an incorrect answer.
+
+The reported effects are 8B minus 4B for matched rates and means. The optimization figure measures after minus before within each model. The strategy interaction is the difference between models in the Plan-and-Execute minus Tool Calling contrast. Rate effects are in percentage points. A paired percentile bootstrap resamples whole task IDs with 10,000 draws at seed 90317, preserving seeds and strategy observations within each cluster. Effects with fewer than five eligible task clusters have no interval. Only jointly observed denominators enter a paired effect. Coverage counts remain visible in the summary. V0.2 4B traces lack finish reasons, so their exact generation truncation rates and cross-model truncation effects are unavailable.

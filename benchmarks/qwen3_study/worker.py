@@ -43,7 +43,7 @@ def legacy_prompt(request):
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
 
 
-async def run_job(client, revision, data, job):
+async def run_job(client, revision, data, job, model=MODEL):
     from agentlab.contracts import RunConfig
     from agentlab.providers.openai import ChatProvider
     from agentlab.runtime import Runtime
@@ -54,12 +54,13 @@ async def run_job(client, revision, data, job):
     if revision == "before":
         config.pop("max_action_retries")
     thinking_observed = 0
+    wire_truncations = 0
     responses = 0
     injected = False
     generation = job["generation"]
 
     async def forward(request):
-        nonlocal thinking_observed, responses, injected
+        nonlocal thinking_observed, wire_truncations, responses, injected
         if str(request.url) != ENDPOINT:
             raise ValueError("Unexpected endpoint")
         body = json.loads(request.content)
@@ -71,6 +72,7 @@ async def run_job(client, revision, data, job):
         payload = response.json()
         choice = payload["choices"][0]
         message = choice["message"]
+        wire_truncations += choice.get("finish_reason") == "length"
         thinking_observed += bool(any(message.get(key) for key in ("reasoning", "reasoning_content", "thinking")))
         responses += 1
         if arm.startswith("injected-") and responses == 1:
@@ -83,7 +85,7 @@ async def run_job(client, revision, data, job):
 
     provider = ChatProvider(
         "local", ORIGIN + "/v1", "",
-        {"model": MODEL, "temperature": generation["temperature"], "timeout": job["provider_timeout"],
+        {"model": model, "temperature": generation["temperature"], "timeout": job["provider_timeout"],
          "seed": generation["seed"], "top_p": generation["top_p"],
          "max_output_tokens": generation["max_tokens"], "reasoning_effort": generation["reasoning_effort"]},
         httpx.MockTransport(forward),
@@ -102,16 +104,17 @@ async def run_job(client, revision, data, job):
         if arm == "legacy-prompt":
             openai._prompt = modern_prompt
     return {"run": asdict(run), "thinking_observed": thinking_observed, "responses": responses,
+            "wire_truncations": wire_truncations,
             "fault_injected": injected}
 
 
 async def main():
-    source, revision, data = sys.argv[1:]
+    source, revision, data, model = sys.argv[1:]
     sys.path.insert(0, source)
     async with httpx.AsyncClient(timeout=45, trust_env=False) as client:
         for line in sys.stdin:
             try:
-                result = await run_job(client, revision, Path(data), json.loads(line))
+                result = await run_job(client, revision, Path(data), json.loads(line), model)
             except Exception as exc:
                 # Keep exception text, external responses, and environment paths out of the export.
                 result = {"worker_error": type(exc).__name__}
