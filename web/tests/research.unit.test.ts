@@ -110,7 +110,7 @@ test('downloadable artifacts retain exact bytes and report-relative links stay i
   for (const [name, data] of assets) {
     if (name === 'data.json') continue
     const url = new URL('../../' + name, import.meta.url)
-    expect(data).toEqual(readFileSync(url))
+    expect(data.equals(readFileSync(url)), `Archived bytes differ: ${name}`).toBe(true)
     if (!name.startsWith('docs/')) continue
     for (const match of data.toString().matchAll(/\]\(([^)]+)\)/g)) {
       if (match[1].startsWith('https://')) continue
