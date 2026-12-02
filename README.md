@@ -1,4 +1,4 @@
-# AgentLab 0.2.0
+# AgentLab 0.3.0
 
 [简体中文](README.zh-CN.md)
 
@@ -58,7 +58,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) while the server is running. The A
 
 ## Evaluation and documentation
 
-The original `basic` suite has 26 answer cases and 8 guard cases. Browser and Python Mock outputs agree across all 102 strategy–case pairs. External and local LLM integrations have transport tests and await a live model run. See the [v0.2 validation](docs/validation-v0.2.0.md) and [evaluation protocol](docs/evaluation.md).
+The original `basic` suite has 26 answer cases and 8 guard cases. Browser and Python Mock outputs agree across all 102 strategy–case pairs. V0.3 adds bounded model action correction and a before/after pilot using local Qwen3 4B across three tasks and three strategies. [Real-model pilot report](docs/real-model-evaluation-v0.3.0.md) · [V0.2 web validation](docs/validation-v0.2.0.md) · [Evaluation protocol](docs/evaluation.md)
 
 | Topic | Document |
 | --- | --- |

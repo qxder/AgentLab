@@ -1,4 +1,4 @@
-# AgentLab 0.2.0
+# AgentLab 0.3.0
 
 [English](README.md)
 
@@ -58,7 +58,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 ## 验证状态和文档
 
-原创的 `basic` 套件有 26 条答案任务和 8 条保护机制任务。浏览器与 Python Mock 在 102 个策略和用例组合中的行为已逐项校验。OpenAI 兼容与本地适配器通过了离线协议测试，真实模型运行待验证。见 [v0.2 验收报告](docs/validation-v0.2.0.md)和[实验复现说明](docs/evaluation.md)。
+原创的 `basic` 套件有 26 条答案任务和 8 条保护机制任务。浏览器与 Python Mock 在 102 个策略和用例组合中的行为已逐项校验。V0.3 增加有限动作纠正，并用本地 Qwen3 4B 完成三项任务、三种策略的前后对照。[真实模型实验报告](docs/real-model-evaluation-v0.3.0.md) · [V0.2 网页验收](docs/validation-v0.2.0.md) · [实验复现说明](docs/evaluation.md)
 
 | 内容 | 文档 |
 | --- | --- |

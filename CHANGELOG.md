@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Added phase-specific action prompts, strict JSON decoding, bounded action correction, and retry usage in run traces.
+- Added provider generation limits, top-p options, and Ollama reasoning controls.
+- Diagnosed three saved Qwen3 runs and reproduced a matched three-task, three-strategy local pilot.
+
 ## 0.2.0
 
 - Added a responsive React workbench with English and Simplified Chinese UI, theme preferences, and editable examples.
