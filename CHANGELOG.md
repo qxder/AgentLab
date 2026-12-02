@@ -5,6 +5,8 @@
 - Added phase-specific action prompts, strict JSON decoding, bounded action correction, and retry usage in run traces.
 - Added provider generation limits, top-p options, and Ollama reasoning controls.
 - Diagnosed three saved Qwen3 runs and reproduced a matched three-task, three-strategy local pilot.
+- Completed the matched Qwen3 4B and 8B Basic and holdout study, with 632 pairs across formal comparisons, ablations, and fault probes.
+- Added an interactive Research page with archive-backed filters, paired confidence intervals, resource plots, real failure replay, and reproducibility downloads.
 
 ## 0.2.0
 
@@ -22,4 +24,4 @@
 - Added redacted traces, SQLite persistence, JSON and JSONL exports, and a CLI.
 - Added the original 34-case basic suite, strategy comparisons, and evaluation reports.
 - Added a local FastAPI service, pytest coverage, CI configuration, and bilingual documentation.
-- Recorded Mock simulation and local API results. Live model validation is pending.
+- Recorded Mock simulation and local API results for the original release. The local Qwen3 experiments were completed in 0.3.0.

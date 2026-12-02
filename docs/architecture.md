@@ -17,9 +17,14 @@ flowchart LR
     TS --> Results["状态、事件、进度与报告"]
     FastAPI --> Results
     Results --> UI
+    Archives["4B 与 8B 脱敏研究归档"] --> Build["Vite 构建时校验与整理"]
+    Build --> Static["静态 Research 指标、追踪和下载"]
+    Static --> UI
 ```
 
-浏览器模式和本地完整模式使用同一套事件和报告字段。公开构建只开放 Browser Demo。FastAPI 延续旧的运行与同步评测接口，并增加可轮询的评测作业。本地模式的三策略对照由前端按顺序提交三个实际运行。
+浏览器模式和本地完整模式使用同一套事件和报告字段。公开构建提供 Browser Demo 和 Research。FastAPI 延续旧的运行与同步评测接口，并增加可轮询的评测作业。本地模式的三策略对照由前端按顺序提交三个实际运行。
+
+Research 使用两份 Git 归档的报告及原始追踪。Vite 插件核对 4B 摘要、逐条配对计划和模型身份，并做敏感内容检查。页面按需请求 `research/data.json`，使用原报告按数据集、版本及策略分层的分子、分母和配对区间。汇总路径只使用两种工具策略。下载保留归档文件原有字节和目录相对关系，静态 URL 按 Vite base path 生成。失败案例复用时间线组件；Research 页面打开时不请求本地 Provider。
 
 ## Python 核心
 
@@ -77,5 +82,6 @@ flowchart TD
 | `src/agentlab/{runtime,providers,strategies,tools}/` | 执行循环、接口适配、阶段转换、工具 |
 | `src/agentlab/{tracing,storage,evaluation,api}/` | 脱敏、持久化、评分、本地 HTTP |
 | `src/agentlab/data/` | 随 wheel 分发的只读实验数据与 Benchmark 套件 |
+| `web/src/research/`、`web/scripts/research-archive.mjs` | 静态归档打包、筛选、指标和案例回放 |
 | `benchmarks/`、`examples/`、`tests/` | 套件入口、真实命令导出示例、自动化验收 |
 | `.github/workflows/` | Windows 与 Ubuntu 的 Python 3.12 CI |

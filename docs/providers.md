@@ -30,4 +30,4 @@ uv run agentlab run --provider local --strategy tool-calling --task "Calculate 2
 
 默认只允许每个拒绝动作纠正一次。可以用 `--max-action-retries` 指定 0–3 次。每次纠正都消耗模型步骤和实际用量，只有通过校验的工具动作才会调度。费用使用输入、输出价格和已报告用量计算，纠正费用已包含在总费用中。
 
-Ollama 本地 Qwen3 已完成真实小样本实验。其他 OpenAI 兼容端点仍由离线 HTTP 协议测试覆盖。[V0.3 实验报告](real-model-evaluation-v0.3.0.md)
+Ollama 本地 Qwen3 4B 与 8B 已完成 Basic、独立留出集和消融对照。其他 OpenAI 兼容端点的自动化测试使用离线 HTTP 模拟。[跨模型研究报告](qwen3-cross-model.zh-CN.md)

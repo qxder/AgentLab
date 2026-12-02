@@ -6,7 +6,7 @@ AgentLab is an MIT-licensed framework for running, inspecting, and comparing lan
 
 ## Interactive demo
 
-**[GitHub Pages demo target](https://qxder.github.io/AgentLab/)** · [Web setup and screenshots](docs/web.md)
+**[GitHub Pages demo target](https://qxder.github.io/AgentLab/)** · [Research page target](https://qxder.github.io/AgentLab/#research) · [Web setup and screenshots](docs/web.md)
 
 The public build runs a deterministic Mock in your browser. Open the Playground, run the two-tool example, and inspect the plan, JSON query, and calculation. Compare all three strategies or run the 34-case benchmark. The demo uses no credentials or backend. The Pages workflow is manual, with publication pending.
 
@@ -60,7 +60,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) while the server is running. The A
 
 The original `basic` suite has 26 answer cases and 8 guard cases. Browser and Python Mock outputs agree across all 102 strategy–case pairs. The formal local Qwen3 study pairs v0.2 and v0.3 over Basic and an independent holdout, with separate ablations and published redacted traces. [Formal study](docs/qwen3-formal-study.md) · [Real-model pilot report](docs/real-model-evaluation-v0.3.0.md) · [V0.2 web validation](docs/validation-v0.2.0.md) · [Evaluation protocol](docs/evaluation.md)
 
-The matched Qwen3 4B and 8B study provides paired estimates, task-cluster confidence intervals, figures, and raw traces. [Cross-model study](docs/qwen3-cross-model.md)
+The Research page explores 632 matched Qwen3 4B and 8B pairs with filters, resource plots, task-cluster confidence intervals, and replayable failure traces. Open `/#research` in the local dev server or `/AgentLab/#research` in the Pages build. The dashboard reads static real-model archives and runs without Ollama or FastAPI. [Cross-model study](docs/qwen3-cross-model.md) · [Dashboard acceptance report](docs/validation-v0.3.0-research.md)
 
 | Topic | Document |
 | --- | --- |

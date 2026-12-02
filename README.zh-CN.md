@@ -60,7 +60,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 原创的 `basic` 套件有 26 条答案任务和 8 条保护机制任务。浏览器与 Python Mock 在 102 个策略和用例组合中的行为已逐项校验。本地 Qwen3 正式评测在 Basic 和独立留出集上对照 V0.2 与 V0.3，另行报告消融，并提供脱敏追踪。[正式评测](docs/qwen3-formal-study.zh-CN.md) · [真实模型试验报告](docs/real-model-evaluation-v0.3.0.md) · [V0.2 网页验收](docs/validation-v0.2.0.md) · [实验复现说明](docs/evaluation.md)
 
-Qwen3 4B 与 8B 对照提供逐题配对估计、整题抽样置信区间、图表及原始追踪。[跨模型评测](docs/qwen3-cross-model.zh-CN.md)
+研究成果页支持筛选 Qwen3 4B 与 8B 的 632 对真实归档实验、查看配对区间和资源用量，以及回放脱敏失败追踪。开发环境访问 `/#research`，Pages 构建访问 `/AgentLab/#research`。页面直接读取静态真实模型归档，无需 Ollama 或 FastAPI。[研究成果页目标地址](https://qxder.github.io/AgentLab/#research) · [跨模型评测](docs/qwen3-cross-model.zh-CN.md) · [看板验收](docs/validation-v0.3.0-research.md)
 
 | 内容 | 文档 |
 | --- | --- |
