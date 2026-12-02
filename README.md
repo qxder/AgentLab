@@ -60,6 +60,8 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) while the server is running. The A
 
 The original `basic` suite has 26 answer cases and 8 guard cases. Browser and Python Mock outputs agree across all 102 strategy–case pairs. The formal local Qwen3 study pairs v0.2 and v0.3 over Basic and an independent holdout, with separate ablations and published redacted traces. [Formal study](docs/qwen3-formal-study.md) · [Real-model pilot report](docs/real-model-evaluation-v0.3.0.md) · [V0.2 web validation](docs/validation-v0.2.0.md) · [Evaluation protocol](docs/evaluation.md)
 
+The matched Qwen3 4B and 8B study provides paired estimates, task-cluster confidence intervals, figures, and raw traces. [Cross-model study](docs/qwen3-cross-model.md)
+
 | Topic | Document |
 | --- | --- |
 | Business needs, design decisions, and acceptance | [Requirements traceability](docs/requirements.md) |

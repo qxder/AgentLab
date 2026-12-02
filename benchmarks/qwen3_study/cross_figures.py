@@ -115,6 +115,7 @@ def ablations(lookup, directory):
         values = {m: [extract(r) for r in table[m]] for m in MODELS}
         bars(ax, list(ABLATION.values()), values, {m: [fmt(v) for v in values[m]] for m in MODELS})
         ax.set(ylabel=label, ylim=(0, max(max(v) for v in values.values()) * 1.22 or 1))
+    axes[0].set(ylim=(0, n))
     model_legend(fig, axes[0])
     save(fig, directory, "ablations")
 
@@ -131,8 +132,10 @@ def resource_tradeoffs(lookup, directory):
                 ax.grid(alpha=.18)
                 subset = {(m, s): lookup["formal", suite, revision, s, "answer", m] for m in MODELS for s in STRATEGIES}
                 for (m, s), row in subset.items():
-                    ax.scatter(metric(row), row["answer"]["rate"], color=COLORS[m], marker=MARKERS[s],
-                               s=69, edgecolors="white", linewidths=.55)
+                    # A larger outline keeps coincident 4B and 8B observations distinguishable.
+                    ax.scatter(metric(row), row["answer"]["rate"], marker=MARKERS[s],
+                               s=106 if m == "4B" else 43, edgecolors=COLORS[m],
+                               facecolors="none" if m == "4B" else COLORS[m], linewidths=1.4)
                 n = subset["4B", "direct"]["runs"]
                 ax.set(title=f"{suite.title()} · {revision} · n={n} per point", xlabel=xlabel,
                        ylabel="Exact match", ylim=(-.03, 1.07))
