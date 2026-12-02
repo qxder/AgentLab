@@ -1,0 +1,9 @@
+{
+  "crates": {"umber": 17, "indigo": 8, "silver": 29},
+  "stations": [
+    {"name": "Larch", "capacity": 31},
+    {"name": "Tern", "capacity": 26},
+    {"name": "Birch", "capacity": 43}
+  ],
+  "schedule": {"opening": "09:20", "archived": true}
+}

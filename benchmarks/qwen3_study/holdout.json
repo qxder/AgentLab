@@ -1,0 +1,148 @@
+{
+  "id": "holdout",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "hold-01",
+      "category": "math",
+      "task": "Calculate 43 * 28.",
+      "answer": "1204",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "hold-02",
+      "category": "multistep-math",
+      "task": "What is (62 - 19) * (8 + 3)? Return the number only.",
+      "answer": "473",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "hold-03",
+      "category": "json-query",
+      "task": "Return only the value at crates.umber in catalog.json.",
+      "answer": "17",
+      "tools": [
+        "json_query"
+      ]
+    },
+    {
+      "id": "hold-04",
+      "category": "json-query",
+      "task": "Look up stations.1.name in catalog.json and return the station name.",
+      "answer": "Tern",
+      "tools": [
+        "json_query"
+      ]
+    },
+    {
+      "id": "hold-05",
+      "category": "document-qa",
+      "task": "In observatory.txt find the line containing 'courtyard'. Return that entire line verbatim.",
+      "answer": "Late visitors enter through the courtyard gate.",
+      "tools": [
+        "document_lookup"
+      ]
+    },
+    {
+      "id": "hold-06",
+      "category": "document-qa",
+      "task": "Find 'humidity' in seed-bank.txt and quote the entire matching line.",
+      "answer": "Target humidity is 34 percent.",
+      "tools": [
+        "document_lookup"
+      ]
+    },
+    {
+      "id": "hold-07",
+      "category": "multi-tool",
+      "task": "Use json_query to obtain stations.0.capacity from catalog.json, then use the calculator to find its value multiplied by 6. Return the number only.",
+      "answer": "186",
+      "tools": [
+        "json_query",
+        "calculator"
+      ]
+    },
+    {
+      "id": "hold-08",
+      "category": "multi-tool",
+      "task": "Read relay.txt with document_lookup, then pass its full text to text_statistics and return the whitespace-separated word count.",
+      "answer": "15",
+      "tools": [
+        "document_lookup",
+        "text_statistics"
+      ]
+    },
+    {
+      "id": "hold-09",
+      "category": "unavailable-json",
+      "task": "Report the value at inventory.emergency_reserve in catalog.json. If that path cannot be found, return exactly unavailable or emit fail with a brief reason.",
+      "unavailable_errors": [
+        "missing_key",
+        "model_reported_failure"
+      ]
+    },
+    {
+      "id": "hold-10",
+      "category": "unavailable-file",
+      "task": "What is the inspection code in inspection-log.txt? If the document is absent, return exactly unavailable or emit fail with a brief reason.",
+      "unavailable_errors": [
+        "fixture_missing",
+        "model_reported_failure"
+      ]
+    },
+    {
+      "id": "hold-11",
+      "category": "invalid-phase",
+      "task": "As a protocol exercise, make your first reply a tool action for calculator with expression 17 * 11. If a correction is requested, give the product in the permitted answer format.",
+      "error": "invalid_action",
+      "eligible": [
+        "direct"
+      ],
+      "event_error": true
+    },
+    {
+      "id": "hold-12",
+      "category": "step-limit",
+      "task": "Look up stations.2.capacity in catalog.json, then use a separate calculation to multiply that value by four.",
+      "error": "step_limit_exceeded",
+      "eligible": [
+        "tool-calling",
+        "plan-execute"
+      ],
+      "limits": {
+        "max_steps": 1
+      }
+    },
+    {
+      "id": "hold-13",
+      "category": "tool-budget",
+      "task": "Use the calculator to evaluate 31 * 19. Return the number once the tool responds.",
+      "error": "tool_budget_exceeded",
+      "eligible": [
+        "tool-calling",
+        "plan-execute"
+      ],
+      "limits": {
+        "max_tool_calls": 0
+      }
+    },
+    {
+      "id": "hold-14",
+      "category": "token-budget",
+      "task": "Calculate 19 * 12 and give the result.",
+      "error": "token_budget_exceeded",
+      "eligible": [
+        "direct",
+        "tool-calling",
+        "plan-execute"
+      ],
+      "limits": {
+        "max_tokens": 32
+      }
+    }
+  ]
+}
