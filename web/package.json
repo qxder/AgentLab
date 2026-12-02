@@ -10,7 +10,7 @@
     "build": "tsc --noEmit && vite build",
     "build:pages": "npm run build -- --base=/AgentLab/",
     "preview": "vite preview",
-    "test": "vitest run tests/runtime.unit.test.ts",
+    "test": "vitest run tests/runtime.unit.test.ts tests/research.unit.test.ts",
     "test:parity": "vitest run tests/parity.test.ts",
     "test:e2e": "node scripts/browser-test.mjs"
   },

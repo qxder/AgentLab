@@ -28,6 +28,7 @@ export type Event = {
   plan_step: number | null; duration_ms: number; output?: Action; name?: Tool
   arguments?: Record<string, unknown>; result?: ToolResult; error?: string
   model?: string | null; fingerprint?: string | null; next_phase?: Phase; usage?: Usage
+  retry_of?: number; finish_reason?: string
 }
 export type Run = {
   id: string; task: string; config: Settings; started_at: string; status: Status

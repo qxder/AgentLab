@@ -8,6 +8,7 @@ import { Alert, ExportButton, MetricsStrip, millis, StatusBadge } from './common
 
 function title(event: Event, t: Translate) {
   if (event.type === 'tool') return event.name ? t(event.name) : t('toolResult')
+  if (event.error === 'invalid_model_output') return t('invalidActionShape')
   switch (event.output?.kind) {
     case 'plan': return t('planCreated')
     case 'final': return t('modelFinal')
@@ -36,6 +37,8 @@ function EventRow({ event, t }: { event: Event; t: Translate }) {
       {action?.kind === 'plan' && <ol>{action.steps.map((text, index) => <li key={index}>{text}</li>)}</ol>}
       {action?.kind === 'step_done' && <p>{action.summary}</p>}
       {action?.kind === 'final' && <p>{action.answer}</p>}
+      {event.error && <p><code>{event.error}</code></p>}
+      {event.retry_of !== undefined && <p>{t('retryStep')} {event.retry_of}</p>}
       {event.type === 'tool' && <div className="event-observation">
         <code>{JSON.stringify(event.arguments)}</code>
         {event.result && <code>{event.result.ok ? JSON.stringify(event.result.data) : event.result.code}</code>}
@@ -48,8 +51,14 @@ function EventRow({ event, t }: { event: Event; t: Translate }) {
   </details>
 }
 
+export type TraceRun = Omit<Run, 'config'> & {
+  config: Pick<Run['config'], 'strategy'> & {
+    model_settings: Pick<Run['config']['model_settings'], 'model' | 'provider'>
+  }
+}
+
 export function Trace({ run, t, lang, compact = false }: {
-  run: Run | null; t: Translate; lang: Lang; compact?: boolean
+  run: TraceRun | null; t: Translate; lang: Lang; compact?: boolean
 }) {
   const heading = useId()
   const [cursor, setCursor] = useState<number | null>(null)

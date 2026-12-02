@@ -12,12 +12,23 @@ PHASE_ACTIONS = {
     "synthesize": {"final", "fail"},
 }
 PHASE_INSTRUCTIONS = {
-    "direct": "Answer directly. Tools are unavailable.",
-    "tool_calling": "Use tools if useful and answer when ready. Recover from tool errors if possible.",
-    "plan": "Create a short executable plan. Put each planned operation in its own step.",
-    "execute": "Work only on the current plan step (zero-based index). Use tools if useful, "
-               "then emit step_done with the result of this step.",
-    "synthesize": "Use completed steps and observations to produce the final answer.",
+    "direct": "Answer directly from the task. Tools are unavailable. If required data is missing, emit fail.",
+    "tool_calling": "Use the available tools for operations they support. Use calculator for arithmetic "
+                    "and the appropriate lookup for fixture data. For a lookup followed by arithmetic, first "
+                    "look up the value, then call calculator with the observed value. Finalize only when "
+                    "all requested operations are complete. Recover from tool errors if possible.",
+    "plan": "Write a short plan with one operation per step. Separate retrieving data from computing with it. "
+            "Emit plan now. Tool calls are allowed in execute.",
+    "execute": "Work on current_plan_step only. If it needs a tool, emit tool for that operation. "
+               "If this step already has a successful result, emit step_done with that result now. "
+               "Do not perform a later step. A step_done advances the plan. Final is only allowed in synthesize.",
+    "synthesize": "Use completed steps and observations to return the requested final answer.",
+}
+ACTION_REPAIR = {
+    "invalid_action": "The previous action kind is illegal here. Choose one of the listed kinds.",
+    "invalid_model_json": "The previous output could not be parsed. Emit only one JSON object, without a code fence.",
+    "invalid_model_output": "The previous object failed validation. Match one of the listed shapes exactly.",
+    "model_output_truncated": "The previous response hit the output limit. Use shorter field values.",
 }
 
 

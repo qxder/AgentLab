@@ -24,4 +24,4 @@ Run ID `92a0945e-35fd-48d5-84b5-d3812428b9f2` 使用 Plan-and-Execute。计划�
 - 实际启动 CLI 的 Uvicorn 进程，获取健康结果 `ok`，提交算术任务得到 `408` 和 3 条事件，提交 Benchmark 并重新查询报告得到 34 项通过。
 - 本地构建 wheel，核验其中包含 Benchmark 套件、示例素材和 MIT 许可证。在单独环境中离线安装锁定依赖及该 wheel，再运行 Mock Benchmark，34 项全部通过。
 - Windows 与 Ubuntu 的 CI 已配置。GitHub Actions 远程执行待验证。
-- OpenAI 兼容与本地模型接口通过 HTTP 传输模拟测试。本次环境未配置本地模型，默认 Ollama 端口不可连接。真实模型运行待验证。
+- V0.1 验收时，OpenAI 兼容与本地模型接口使用 HTTP 传输模拟。V0.3 已完成 [本地 Qwen3 真实模型配对评测](qwen3-cross-model.zh-CN.md)。

@@ -6,7 +6,7 @@ const channel = process.env.PLAYWRIGHT_CHANNEL || (process.platform === 'win32' 
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: local ? 'local.spec.ts' : 'playground.spec.ts',
+  testMatch: local ? 'local.spec.ts' : ['playground.spec.ts', 'research.spec.ts'],
   workers: 1,
   reporter: 'list',
   outputDir: local ? 'test-results/local' : 'test-results/static',

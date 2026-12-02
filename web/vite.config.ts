@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { researchArchive } from './scripts/research-archive.mjs'
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [react(), researchArchive()],
   publicDir: false,
   envDir: false,
   define: { __LOCAL_MODE__: JSON.stringify(mode === 'full') },

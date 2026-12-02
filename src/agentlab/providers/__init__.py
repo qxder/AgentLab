@@ -16,8 +16,11 @@ from agentlab.providers.openai import ChatProvider
 class Settings(StrictModel):
     model: str = Field(min_length=1, max_length=200)
     temperature: float = Field(0.0, ge=0, le=2)
+    top_p: float | None = Field(None, gt=0, le=1)
     timeout: float = Field(20.0, gt=0, le=600)
     seed: int | None = Field(None, ge=0, le=2**31 - 1)
+    max_output_tokens: int = Field(512, ge=1, le=32_768)
+    reasoning_effort: str | None = Field(None, pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$")
     input_per_million: float | None = Field(None, ge=0, le=1_000_000)
     output_per_million: float | None = Field(None, ge=0, le=1_000_000)
 
@@ -28,13 +31,15 @@ def make_provider(name: ProviderName) -> Provider:
     config = {**dotenv_values(Path.cwd() / ".env", interpolate=False), **os.environ}
     prefix = "AGENTLAB_LOCAL_" if name == "local" else "AGENTLAB_OPENAI_"
     try:
+        fields = {
+            "model": "MODEL", "temperature": "TEMPERATURE", "timeout": "TIMEOUT",
+            "seed": "SEED", "top_p": "TOP_P", "max_output_tokens": "MAX_OUTPUT_TOKENS",
+            "input_per_million": "INPUT_USD_PER_MILLION", "output_per_million": "OUTPUT_USD_PER_MILLION",
+        }
+        if name == "local":
+            fields["reasoning_effort"] = "REASONING_EFFORT"
         settings = Settings.model_validate_strings({
-            field: config[prefix + variable]
-            for field, variable in {
-                "model": "MODEL", "temperature": "TEMPERATURE", "timeout": "TIMEOUT",
-                "seed": "SEED", "input_per_million": "INPUT_USD_PER_MILLION",
-                "output_per_million": "OUTPUT_USD_PER_MILLION",
-            }.items()
+            field: config[prefix + variable] for field, variable in fields.items()
             if config.get(prefix + variable)
         })
         if (settings.input_per_million is None) != (settings.output_per_million is None):

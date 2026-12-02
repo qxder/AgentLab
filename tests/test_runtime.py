@@ -104,7 +104,9 @@ def test_budget_remaining_and_complete_usage_on_final():
 ])
 def test_direct_rejects_invalid_actions(output, code):
     provider = Scripted(ModelReply(output))
-    result = asyncio.run(Runtime(provider, default_registry()).run("Compute", RunConfig(strategy="direct")))
+    result = asyncio.run(Runtime(provider, default_registry()).run(
+        "Compute", RunConfig(strategy="direct", max_action_retries=0)
+    ))
     assert result.error["code"] == code
     assert result.events[0]["error"] == code
     assert result.tool_calls == 0

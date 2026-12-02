@@ -22,6 +22,7 @@ class RunConfig(StrictModel):
     max_tool_calls: int = Field(8, ge=0, le=100)
     max_tokens: int | None = Field(None, ge=1, le=10_000_000)
     enabled_tools: list[ToolName] | None = Field(None, max_length=5)
+    max_action_retries: int = Field(1, ge=0, le=3)
 
 
 class Final(StrictModel):
@@ -71,6 +72,7 @@ class ModelRequest:
     plan: list[str]
     step: int
     remaining_tokens: int | None
+    correction: str | None = None
 
 
 @dataclass(frozen=True)
@@ -79,6 +81,7 @@ class ModelReply:
     usage: Usage | None = None
     model: str | None = None
     fingerprint: str | None = None
+    finish_reason: str | None = None
 
 
 class Provider(Protocol):
@@ -110,3 +113,6 @@ class Run:
     tool_calls: int = 0
     token_usage: dict | str = UNAVAILABLE
     cost_usd: float | str = UNAVAILABLE
+    retries: int = 0
+    retry_token_usage: dict | str = UNAVAILABLE
+    retry_cost_usd: float | str = UNAVAILABLE
