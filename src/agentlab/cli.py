@@ -29,6 +29,8 @@ def _options(parser: argparse.ArgumentParser, *, compare: bool = False):
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--max-tool-calls", type=int, default=8)
     parser.add_argument("--max-tokens", type=int)
+    parser.add_argument("--max-action-retries", type=int, default=1,
+                        help="Corrections per rejected model action (0–3), counted as model steps")
 
 
 def _export(parser: argparse.ArgumentParser):
@@ -72,7 +74,8 @@ def _parser() -> argparse.ArgumentParser:
 
 def _config(args, strategy: StrategyName) -> RunConfig:
     return RunConfig(strategy=strategy, max_steps=args.max_steps, timeout=args.timeout,
-                     max_tool_calls=args.max_tool_calls, max_tokens=args.max_tokens)
+                     max_tool_calls=args.max_tool_calls, max_tokens=args.max_tokens,
+                     max_action_retries=args.max_action_retries)
 
 
 def _select(value: str, allowed: tuple) -> list:
