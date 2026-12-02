@@ -1,10 +1,24 @@
-# AgentLab 0.1.0
+# AgentLab 0.2.0
 
 [English](README.md)
 
 AgentLab 是一个采用 MIT 许可证的 Agent 实验框架。面向 AI 工程师、学生和研究者，帮助查看任务为何失败、在相同条件下比较不同策略，以及复现以前的实验。核心执行循环由项目用 Python 实现。
 
-## 快速开始
+## 交互演示
+
+**[GitHub Pages 演示目标地址](https://qxder.github.io/AgentLab/)** · [网页启动与实测截图](docs/web.md)
+
+在实验台运行“双工具查询”即可查看计划、JSON 查询和计算，再切换到策略对照或运行 34 条基准用例。公开构建在浏览器内运行确定性 Mock，无需凭据和后端。Pages 工作流为手动触发，本次交付待发布。
+
+```powershell
+Set-Location web
+npm.cmd ci
+npm.cmd run dev
+```
+
+打开 `http://127.0.0.1:5173`。完整模式在仓库根目录启动 `uv run agentlab --db .agentlab/web.sqlite3 serve`，另开终端在 `web/` 运行 `npm.cmd run dev:local`，然后点击顶部模式按钮进入 **本地完整模式**。默认可用 Mock，也可在服务端显式启用已配置的模型。
+
+## Python CLI
 
 使用 Python 3.12 和 uv。依赖安装完成后，默认的 Mock 实验可离线运行。
 
@@ -44,7 +58,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 ## 验证状态和文档
 
-原创的 `basic` 套件有 26 条答案任务和 8 条保护机制任务。已跑通三种策略的 Mock 对照实验。OpenAI 兼容与本地适配器通过了离线协议测试，真实模型运行待验证。见[验收报告](docs/validation-v0.1.0.md)与[实验复现说明](docs/evaluation.md)。
+原创的 `basic` 套件有 26 条答案任务和 8 条保护机制任务。浏览器与 Python Mock 在 102 个策略和用例组合中的行为已逐项校验。OpenAI 兼容与本地适配器通过了离线协议测试，真实模型运行待验证。见 [v0.2 验收报告](docs/validation-v0.2.0.md)和[实验复现说明](docs/evaluation.md)。
 
 | 内容 | 文档 |
 | --- | --- |
@@ -52,7 +66,8 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 | 模块架构与 Mermaid 流程图 | [系统架构](docs/architecture.md) |
 | 环境变量、模型与计价 | [模型配置](docs/providers.md) |
 | 数据集、指标与对照实验 | [Benchmark 指南](docs/evaluation.md) |
+| Web 使用、静态发布与录屏 | [网页与部署指南](docs/web.md) · [中文推广分镜](docs/demo-video.zh-CN.md) |
 | API 命令、安全设计与限制 | [API 与安全设计](docs/security.md) |
 | Agent 循环、工具、策略与评测的入门阅读 | [核心代码讲解](docs/core-walkthrough.zh-CN.md) |
-| V0.2 路线、依赖用途与许可证 | [路线图](docs/roadmap.md) · [依赖说明](docs/dependencies.md) |
+| V0.3 真实模型路线、依赖用途与许可证 | [路线图](docs/roadmap.md) · [依赖说明](docs/dependencies.md) |
 | 更新记录与开源许可 | [CHANGELOG](CHANGELOG.md) · [MIT 许可证](LICENSE) |

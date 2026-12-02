@@ -13,3 +13,15 @@ AgentLab 面向构建 Agent 的工程师、学习 Agent 原理的学生，以及
 | BR-07 正确答案之外还需要检查过程可靠性 | FR-07 答案、工具序列、异常、预算分别可验收；本地 API 可查看结果 | DD-07 独立的评分器验证预期结果；报告分别给出答案和保护机制指标；本地 API 统一读取追踪 | `test_basic_suite`、`test_benchmark_results_are_persisted`、`test_create_run_history_and_trace`。工具范围和脱敏由 `test_document_paths`、`test_document_resolved_target_must_stay_under_root` 与 `test_credentials_redacted_in_task_action_observation_and_output` 验证。 |
 
 FR-01 至 FR-07 的核心验收已在本地执行。实验结果、测试环境和实测限制见[验收报告](validation-v0.1.0.md)。
+
+## V0.2 网页验收
+
+| 业务需求 | 功能需求 | 设计决策 | 具体验收 |
+| --- | --- | --- | --- |
+| BR-08 初学者希望直接体验执行过程 | FR-08 网页实验台、示例、工具与预算设置、取消 | DD-08 Browser Demo 默认启用，示例可编辑，Mock 标签始终可见 | Playwright 在 `/AgentLab/` 路径完成双工具任务，验证无 API 请求。另测无效输入、取消、禁用工具与预算保护。 |
+| BR-09 调试时需要逐事件检查和复现 | FR-09 展开事件、回放、配置保存和历史 | DD-09 共用 Python 追踪协议，浏览器与 SQLite 分别保存数据，回放读取记录 | Playwright 检查工具观察 JSON、播放与单步、运行重试、配置保存和报告重开。 |
+| BR-10 研究者需要公平且可信的对照与评测 | FR-10 柱状图、并排追踪、进度、保护机制区分、导出 | DD-10 三策略用同一输入运行，TypeScript 与 Python 共用 34 条用例和素材，评测后计算指标 | 跨语言测试对照 102 个组合的动作、工具结果与评分。浏览器验证图表、逐项结果及 JSON/CSV。 |
+| BR-11 本地实验需要安全地使用个人模型配置 | FR-11 本地 Provider、SQLite 和回环网络 | DD-11 本地 Vite 同源代理，服务端控制模型、工具和凭据。Pages 只交付静态浏览器应用 | Playwright 经真实 FastAPI 运行和查询报告，pytest 验证工具名单、取消、跨域拒绝、历史清理。 |
+| BR-12 不同阅读与设备习惯仍能完成操作 | FR-12 中英文、主题和响应式布局 | DD-12 依据浏览器首选语言初始化，浏览器保存偏好，窄屏使用单列 | Playwright 测试中文自动检测、切换语言、浅色主题、刷新保留与 390px 布局。 |
+
+FR-08 至 FR-12 的环境、命令和实测结果见 [V0.2 验收报告](validation-v0.2.0.md)。

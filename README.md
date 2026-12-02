@@ -1,10 +1,24 @@
-# AgentLab 0.1.0
+# AgentLab 0.2.0
 
 [简体中文](README.zh-CN.md)
 
 AgentLab is an MIT-licensed framework for running, inspecting, and comparing language-model agents. It serves AI engineers, students, and researchers who need to see why a run failed, compare strategies under the same constraints, and reproduce an experiment. The Python runtime implements the action loop directly.
 
-## Quick start
+## Interactive demo
+
+**[GitHub Pages demo target](https://qxder.github.io/AgentLab/)** · [Web setup and screenshots](docs/web.md)
+
+The public build runs a deterministic Mock in your browser. Open the Playground, run the two-tool example, and inspect the plan, JSON query, and calculation. Compare all three strategies or run the 34-case benchmark. The demo uses no credentials or backend. The Pages workflow is manual, with publication pending.
+
+```powershell
+Set-Location web
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open `http://127.0.0.1:5173`. For the local Python backend, start `uv run agentlab --db .agentlab/web.sqlite3 serve` from the repository root. Run `npm.cmd run dev:local` from `web/` and switch to **Local Full Mode** in the toolbar. The local API uses Mock by default and can enable server-configured model providers.
+
+## Python CLI
 
 Use Python 3.12 and uv. The default Mock provider runs offline after dependencies are installed.
 
@@ -44,7 +58,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) while the server is running. The A
 
 ## Evaluation and documentation
 
-The original `basic` suite has 26 answer cases and 8 guard cases. The published example is a Mock simulation. External and local LLM integrations have transport tests and await a live model run. See the [validation report](docs/validation-v0.1.0.md) and [evaluation protocol](docs/evaluation.md).
+The original `basic` suite has 26 answer cases and 8 guard cases. Browser and Python Mock outputs agree across all 102 strategy–case pairs. External and local LLM integrations have transport tests and await a live model run. See the [v0.2 validation](docs/validation-v0.2.0.md) and [evaluation protocol](docs/evaluation.md).
 
 | Topic | Document |
 | --- | --- |
@@ -52,6 +66,7 @@ The original `basic` suite has 26 answer cases and 8 guard cases. The published 
 | Architecture and execution flow | [Architecture](docs/architecture.md) |
 | Provider settings | [Model configuration](docs/providers.md) |
 | Reproducible experiments | [Benchmark guide](docs/evaluation.md) |
+| Workbench, Pages build, and video guide | [Web guide](docs/web.md) · [录屏指南](docs/demo-video.zh-CN.md) |
 | API commands and boundaries | [API and security](docs/security.md) |
 | Beginner walkthrough in Chinese | [核心代码讲解](docs/core-walkthrough.zh-CN.md) |
 | Milestones and dependencies | [Roadmap](docs/roadmap.md) · [Dependencies](docs/dependencies.md) |

@@ -1,5 +1,28 @@
 # 系统架构
 
+## 网页数据流
+
+```mermaid
+flowchart LR
+    UI["React 工作台"] --> Mode{"运行模式"}
+    Mode -->|Browser Demo| TS["TypeScript Mock Runtime"]
+    Fixtures["同一 Basic 套件与实验素材"] --> TS
+    Fixtures --> Python["Python Runtime 与 Benchmark"]
+    TS --> Local["浏览器历史"]
+    Mode -->|Local Full| Proxy["同源 Vite 代理 /api"]
+    Proxy --> FastAPI["回环 FastAPI"]
+    FastAPI --> Python
+    Config["服务端模型配置"] --> Python
+    Python --> DB[("SQLite")]
+    TS --> Results["状态、事件、进度与报告"]
+    FastAPI --> Results
+    Results --> UI
+```
+
+浏览器模式和本地完整模式使用同一套事件和报告字段。公开构建只开放 Browser Demo。FastAPI 延续旧的运行与同步评测接口，并增加可轮询的评测作业。本地模式的三策略对照由前端按顺序提交三个实际运行。
+
+## Python 核心
+
 ```mermaid
 flowchart LR
     CLI[CLI] --> Run[Agent Runtime]

@@ -80,6 +80,12 @@ class Store:
         return [{key: value for key, value in json.loads(row[0]).items() if key != "cases"}
                 for row in rows]
 
+    def clear_history(self) -> dict:
+        with self.connection() as db:
+            runs = db.execute("DELETE FROM runs").rowcount
+            reports = db.execute("DELETE FROM reports").rowcount
+        return {"runs": runs, "reports": reports}
+
 
 async def execute_run(
     runtime: Runtime, store: Store, task: str, config: RunConfig, *, record: Run | None = None

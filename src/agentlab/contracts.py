@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 ProviderName = Literal["mock", "openai-compatible", "local"]
 StrategyName = Literal["direct", "tool-calling", "plan-execute"]
+ToolName = Literal["calculator", "text_search", "document_lookup", "json_query", "text_statistics"]
 UNAVAILABLE = "unavailable"
 
 
@@ -20,6 +21,7 @@ class RunConfig(StrictModel):
     timeout: float = Field(30.0, gt=0, le=600)
     max_tool_calls: int = Field(8, ge=0, le=100)
     max_tokens: int | None = Field(None, ge=1, le=10_000_000)
+    enabled_tools: list[ToolName] | None = Field(None, max_length=5)
 
 
 class Final(StrictModel):

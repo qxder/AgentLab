@@ -34,6 +34,11 @@ class Registry:
         if len(self.tools) != len(tools):
             raise ValueError("Tool names must be unique")
 
+    def restrict(self, names: list[str] | None) -> "Registry":
+        if names is None:
+            return self
+        return Registry([tool for tool in self.tools.values() if tool.name in names])
+
     def schemas(self) -> list[dict]:
         return [
             {"name": tool.name, "description": tool.description,

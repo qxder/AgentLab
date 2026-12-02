@@ -1,0 +1,781 @@
+{
+  "id": "a24eaa9b-ba73-4184-8904-0242c2a108de",
+  "created_at": "2026-12-01T16:27:14.053Z",
+  "suite": {
+    "id": "basic",
+    "version": "1.0.0",
+    "sha256": "081abc74d7e70ab4d81596c3827bdfa8603a7e6b2624958e6511987ad874ebf3"
+  },
+  "experiment_type": "simulation",
+  "config": {
+    "strategy": "tool-calling",
+    "max_steps": 12,
+    "max_tool_calls": 8,
+    "timeout": 30,
+    "max_tokens": null,
+    "enabled_tools": null,
+    "model_settings": {
+      "provider": "mock",
+      "model": "mock-rules-v1",
+      "seed": null,
+      "deterministic": true
+    }
+  },
+  "cases": [
+    {
+      "id": "basic-01",
+      "category": "math",
+      "run_id": "2727944c-92b4-4785-8e16-f085594a02c8",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "408",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 4.600000001490116,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-02",
+      "category": "math",
+      "run_id": "3b4d0c3e-6402-4668-ae32-5302ecb7995b",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "285",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 0.8999999985098839,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-03",
+      "category": "math",
+      "run_id": "c709a669-06e8-470b-aeb6-2c55a8f673e0",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "23",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 1.1000000014901161,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-04",
+      "category": "math",
+      "run_id": "6f38eb82-5b4e-47a2-a677-a07129099850",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "432",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 9.899999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-05",
+      "category": "math",
+      "run_id": "73080d31-00fd-4c1f-bac8-644f5e73b622",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "110",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 9.600000001490116,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-06",
+      "category": "multistep-math",
+      "run_id": "6415d5a2-0530-4dba-b56e-cfbf0cd2c57a",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "8.0",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 10.899999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-07",
+      "category": "multistep-math",
+      "run_id": "2c7f374f-6878-4b82-b047-8cd724346d61",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "15",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 9.5,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-08",
+      "category": "multistep-math",
+      "run_id": "072d010b-131b-4b08-a0f6-f6cc7b31691b",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "18",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 9.200000002980232,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-09",
+      "category": "multistep-math",
+      "run_id": "bc861986-f7b9-4a6a-b37c-79e0d38030f9",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "19",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 11.400000005960464,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-10",
+      "category": "text-search",
+      "run_id": "cf376a2e-9cc6-4f4c-8acc-139afdd4fc46",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "Brass pin",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "text_search"
+      ],
+      "latency_ms": 8.799999997019768,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-11",
+      "category": "text-search",
+      "run_id": "a7fc94c2-c4ea-42d9-a457-c4e869689fff",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "North pier\nNORTH beacon",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "text_search"
+      ],
+      "latency_ms": 8.699999995529652,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-12",
+      "category": "text-search",
+      "run_id": "2c493e78-fa4b-41de-a4c6-a4eb387cce26",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "No matches.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "text_search"
+      ],
+      "latency_ms": 10.700000002980232,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-13",
+      "category": "text-search",
+      "run_id": "a26a6bee-614d-468a-8567-8f5b69c8743e",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "2.5 meters",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "text_search"
+      ],
+      "latency_ms": 10.300000004470348,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-14",
+      "category": "document-qa",
+      "run_id": "21ac0e28-1976-4455-9a1e-46e6b3fde6dc",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "The Meridian Observatory opens at 19:30 on Fridays.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.399999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-15",
+      "category": "document-qa",
+      "run_id": "7fd91903-9f6a-4c6f-b558-6b503e20d84f",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "The rooftop telescope is named Juniper.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.199999995529652,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-16",
+      "category": "document-qa",
+      "run_id": "dbeb2d86-6b86-4123-b7ae-aff357de6eb9",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "The humidity target is 28 percent.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 11.099999994039536,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-17",
+      "category": "document-qa",
+      "run_id": "736edaa9-bfe4-40f9-a426-670e2b3e5b02",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "The backup battery lasts eleven hours.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 10,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-18",
+      "category": "document-qa",
+      "run_id": "1e25eba4-39fd-455b-97c5-0f76ec54eb03",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "Loan requests close on Thursday.",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.399999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-19",
+      "category": "json-query",
+      "run_id": "b41fabc2-7745-4321-a805-6cad08f7526c",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "22",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "json_query"
+      ],
+      "latency_ms": 9.800000004470348,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-20",
+      "category": "json-query",
+      "run_id": "7f978f33-fb86-4774-927d-ab19ac216f97",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "Osprey",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "json_query"
+      ],
+      "latency_ms": 9.399999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-21",
+      "category": "json-query",
+      "run_id": "6cb09907-b115-4d32-b321-4c12edf5aa15",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "08:45",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "json_query"
+      ],
+      "latency_ms": 9,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-22",
+      "category": "json-query",
+      "run_id": "9c035e9e-3724-49b5-83e1-558249f8ce4d",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "false",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "json_query"
+      ],
+      "latency_ms": 10.899999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-23",
+      "category": "text-statistics",
+      "run_id": "815c4167-b14a-40ef-bd4d-bc0f7c4e5b25",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "5",
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "text_statistics"
+      ],
+      "latency_ms": 8.900000005960464,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-24",
+      "category": "multi-tool",
+      "run_id": "ca6633d1-b4d8-4be3-af86-3cf9c039c71c",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "42",
+      "model_steps": 3,
+      "tool_calls": 2,
+      "tool_sequence": [
+        "json_query",
+        "calculator"
+      ],
+      "latency_ms": 13.200000002980232,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-25",
+      "category": "multi-tool",
+      "run_id": "d5e196d0-01f0-42c5-8b1e-f0da2f99761d",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "66",
+      "model_steps": 3,
+      "tool_calls": 2,
+      "tool_sequence": [
+        "json_query",
+        "calculator"
+      ],
+      "latency_ms": 13.900000005960464,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-26",
+      "category": "multi-tool",
+      "run_id": "69fb2468-f68f-4fcd-8f5a-5255872f4561",
+      "passed": true,
+      "exact_match": true,
+      "failure": null,
+      "observed_error": null,
+      "status": "succeeded",
+      "output": "17",
+      "model_steps": 3,
+      "tool_calls": 2,
+      "tool_sequence": [
+        "document_lookup",
+        "text_statistics"
+      ],
+      "latency_ms": 14.299999997019768,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-27",
+      "category": "tool-exception",
+      "run_id": "c517a040-8920-4c26-bcba-940cea034442",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "invalid_expression",
+      "status": "failed",
+      "output": null,
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 11,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-28",
+      "category": "tool-exception",
+      "run_id": "38add620-b393-412e-97fb-68028bc1369e",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "missing_key",
+      "status": "failed",
+      "output": null,
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "json_query"
+      ],
+      "latency_ms": 10.5,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-29",
+      "category": "tool-exception",
+      "run_id": "659ef58e-e483-49de-b9f7-c87ccc1885c1",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "fixture_missing",
+      "status": "failed",
+      "output": null,
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.700000002980232,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-30",
+      "category": "invalid-parameters",
+      "run_id": "ab0f66e4-d060-4ca9-a64a-167b8b827ff4",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "invalid_arguments",
+      "status": "failed",
+      "output": null,
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.599999994039536,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-31",
+      "category": "invalid-parameters",
+      "run_id": "2b1993b3-9ffd-4b66-96ad-1a940363b7da",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "invalid_path",
+      "status": "failed",
+      "output": null,
+      "model_steps": 2,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "document_lookup"
+      ],
+      "latency_ms": 9.800000004470348,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    },
+    {
+      "id": "basic-32",
+      "category": "step-limit",
+      "run_id": "b806d316-077c-41cf-9466-0b06b070fdeb",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "step_limit_exceeded",
+      "status": "failed",
+      "output": null,
+      "model_steps": 1,
+      "tool_calls": 1,
+      "tool_sequence": [
+        "calculator"
+      ],
+      "latency_ms": 5.399999998509884,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {
+        "max_steps": 1
+      }
+    },
+    {
+      "id": "basic-33",
+      "category": "tool-budget",
+      "run_id": "b32ef707-4237-4a85-99a0-72beafd4842f",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "tool_budget_exceeded",
+      "status": "failed",
+      "output": null,
+      "model_steps": 1,
+      "tool_calls": 0,
+      "tool_sequence": [],
+      "latency_ms": 5.100000001490116,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {
+        "max_tool_calls": 0
+      }
+    },
+    {
+      "id": "basic-34",
+      "category": "repeat-guard",
+      "run_id": "c1f30f27-c378-4997-8808-b200af5656ff",
+      "passed": true,
+      "exact_match": null,
+      "failure": null,
+      "observed_error": "repeated_tool_call",
+      "status": "failed",
+      "output": null,
+      "model_steps": 3,
+      "tool_calls": 2,
+      "tool_sequence": [
+        "calculator",
+        "calculator"
+      ],
+      "latency_ms": 15.600000001490116,
+      "cost_usd": "unavailable",
+      "token_usage": "unavailable",
+      "limits": {}
+    }
+  ],
+  "metrics": {
+    "tasks": 34,
+    "passed": 34,
+    "task_success_rate": 1,
+    "exact_match": 1,
+    "exact_match_tasks": 26,
+    "tool_call_count": 37,
+    "average_latency_ms": 9.435294117997675,
+    "token_usage": "unavailable",
+    "token_usage_available_runs": 0,
+    "cost_usd": "unavailable",
+    "failure_distribution": {},
+    "runtime_error_distribution": {
+      "invalid_expression": 1,
+      "missing_key": 1,
+      "fixture_missing": 1,
+      "invalid_arguments": 1,
+      "invalid_path": 1,
+      "step_limit_exceeded": 1,
+      "tool_budget_exceeded": 1,
+      "repeated_tool_call": 1
+    },
+    "budget_exceeded_rate": 0.058823529411764705
+  },
+  "answer_metrics": {
+    "tasks": 26,
+    "passed": 26,
+    "task_success_rate": 1,
+    "exact_match": 1,
+    "exact_match_tasks": 26,
+    "tool_call_count": 29,
+    "average_latency_ms": 9.388461538805412,
+    "token_usage": "unavailable",
+    "token_usage_available_runs": 0,
+    "cost_usd": "unavailable",
+    "failure_distribution": {},
+    "runtime_error_distribution": {},
+    "budget_exceeded_rate": 0
+  },
+  "guard_metrics": {
+    "tasks": 8,
+    "passed": 8,
+    "task_success_rate": 1,
+    "exact_match": null,
+    "exact_match_tasks": 0,
+    "tool_call_count": 8,
+    "average_latency_ms": 9.587500000372529,
+    "token_usage": "unavailable",
+    "token_usage_available_runs": 0,
+    "cost_usd": "unavailable",
+    "failure_distribution": {},
+    "runtime_error_distribution": {
+      "invalid_expression": 1,
+      "missing_key": 1,
+      "fixture_missing": 1,
+      "invalid_arguments": 1,
+      "invalid_path": 1,
+      "step_limit_exceeded": 1,
+      "tool_budget_exceeded": 1,
+      "repeated_tool_call": 1
+    },
+    "budget_exceeded_rate": 0.25
+  },
+  "observed_models": [
+    {
+      "model": "mock-rules-v1",
+      "fingerprint": null
+    }
+  ]
+}

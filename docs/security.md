@@ -1,5 +1,13 @@
 # 本地 API、安全设计与已知限制
 
+## 网页模式
+
+公开 demo 依赖随静态构建打包的公开素材和 Mock，JS 构建关闭 Vite 环境文件注入。完整模式通过绑定回环地址的 Vite 同源代理读写本地 FastAPI。凭据只由 Python Provider 读取。公开构建排除本地连接入口。
+
+网页只允许列出的工具。浏览器没有文件系统工具权限，文档查询来自打包的素材集合。浏览器脱敏按常见凭据格式进行。与本地完整模式一样，请只用适合保存和展示的实验输入。同源脚本可以读取浏览器保存的记录，导出的文件也需要自行保管。
+
+完整模式仅用于受信任的本机环境。Vite 代理和 FastAPI 应均绑定回环地址。服务端校验 Host、写请求 Origin、结构化参数和允许的工具。历史清除操作在有本服务活动作业时拒绝。清理共享 SQLite 库同样会影响存放在该库中的 CLI 历史。
+
 ## API
 
 默认绑定 `127.0.0.1`。CLI 允许更改端口，API 默认使用 Mock。只有在服务启动时显式指定 `--allow-model-providers`，客户端才能请求服务端已经配置的模型适配器。模型地址和密钥由服务端环境控制。接口没有多用户认证，只用于受信任的本机环境。
@@ -7,6 +15,7 @@
 | 请求 | 用途 |
 | --- | --- |
 | `GET /health` | 健康检查。 |
+| `GET /capabilities` | 返回允许并已配置的 Provider 名称。 |
 | `POST /runs` | 提交任务，立即返回 Run ID。 |
 | `GET /runs/{id}` | 查看状态和最终结果。 |
 | `GET /runs/{id}/trace` | 查看追踪，运行中可读取已经完成的步骤。 |
@@ -15,6 +24,10 @@
 | `POST /benchmarks` | 执行 Benchmark，请求在报告保存后返回。 |
 | `GET /benchmarks/{id}` | 查询报告。 |
 | `GET /benchmarks?limit=20&offset=0` | 分页读取报告摘要。 |
+| `POST /benchmark-jobs` | 提交后台评测，返回作业 ID。 |
+| `GET /benchmark-jobs/{id}` | 查看完成数量、状态及已保存的报告 ID。 |
+| `DELETE /benchmark-jobs/{id}` | 请求取消活动评测作业。 |
+| `DELETE /history` | 清除本库运行与报告。活动作业结束后可执行。 |
 
 启动 `uv run agentlab serve` 后可用 PowerShell 发起本地实验。
 
