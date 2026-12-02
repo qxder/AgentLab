@@ -29,13 +29,12 @@ uv sync --locked --extra api --python 3.12
 uv run --locked pytest -q -rs
 ```
 
-然后在 `web/` 运行前端和浏览器测试。有 Edge 的 Windows 可以设置 `$env:PLAYWRIGHT_CHANNEL='msedge'` 并使用本机浏览器；其他环境可由 Playwright 安装 Chromium。
+然后在 `web/` 运行前端和浏览器测试。Windows 默认通过 `msedge` 通道使用已安装的 Microsoft Edge，可用 `PLAYWRIGHT_CHANNEL` 显式指定其他已安装的通道。Linux CI 使用 Playwright 的 Chromium，并在工作流中安装。
 
 ```powershell
 npm.cmd ci
 npm.cmd test
 npm.cmd run test:parity
-npx.cmd playwright install chromium
 npm.cmd run test:e2e
 $env:AGENTLAB_E2E_LOCAL='1'
 npm.cmd run test:e2e

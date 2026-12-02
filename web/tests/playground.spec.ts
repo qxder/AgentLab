@@ -15,6 +15,7 @@ test('base path runs a two-tool plan and supports replay and export offline', as
   page.on('request', (request) => { if (request.url().includes('/api/')) apiCalls.push(request.url()) })
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await page.goto('./')
+  await expect(page).toHaveURL(/\/AgentLab\/$/)
   await expect(page.getByRole('heading', { name: 'Agent Playground' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Switch execution mode' })).toHaveCount(0)
   await expect(page.getByText('Mock simulation')).toBeVisible()
@@ -75,11 +76,11 @@ test('validates values, disables tools, cancels, and reproduces the budget guard
   await expect(page.getByLabel('Tool budget')).toHaveValue('2')
 })
 
-test('detects Chinese, switches languages and theme, and fits mobile', async ({ browser }, info) => {
-  const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 390, height: 844 } })
+test('detects Chinese, switches languages and theme, and fits mobile', async ({ browser, baseURL }, info) => {
+  const context = await browser.newContext({ baseURL, locale: 'zh-CN', viewport: { width: 390, height: 844 } })
   try {
     const page = await context.newPage()
-    await page.goto('http://127.0.0.1:4173/AgentLab/')
+    await page.goto('./')
     await expect(page.getByRole('heading', { name: 'Agent 实验台' })).toBeVisible()
     await page.getByRole('button', { name: '切换主题' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
